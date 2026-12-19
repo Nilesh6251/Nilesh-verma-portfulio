@@ -1,0 +1,175 @@
+const logo = (slug, color) => `https://cdn.simpleicons.org/${slug}/${color}`;
+
+export const projectAnchor = (title) => `#project-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}`;
+
+export const technicalCategories = [
+  {
+    id: 'languages',
+    title: 'Programming Languages',
+    icon: 'fa-code',
+    accent: 'border-[#3b82f6]',
+    bgAccent: 'bg-[#3b82f6]',
+    textAccent: 'text-[#3b82f6]',
+    skills: [
+      { id: 'python', name: 'Python', logo: logo('python', '3776AB'), fallback: 'fa-brands fa-python', state: 'core', evidence: 'Projects + Google Cloud internship', detail: 'Primary language for AI workflows, FastAPI services, automation and data-oriented engineering.', projects: ['MediSync', 'FasalSathi', 'Safe Ride Guardian'] },
+      { id: 'javascript', name: 'JavaScript', logo: logo('javascript', 'F7DF1E'), fallback: 'fa-brands fa-js', state: 'core', evidence: 'Full-stack projects', detail: 'Used across React interfaces, Node.js services and interactive browser experiences.', projects: ['KisanSetu', 'Apex Photo Club'] },
+      { id: 'cpp', name: 'C++', logo: logo('cplusplus', '00599C'), fallback: 'fa-solid fa-code', state: 'core', evidence: 'Resume skill matrix', detail: 'Core programming and data-structures foundation used for problem-solving practice.', projects: [] },
+      { id: 'c', name: 'C', fallback: 'fa-solid fa-terminal', state: 'core', evidence: 'Resume skill matrix', detail: 'Systems programming foundation documented in the current technical profile.', projects: [] },
+    ],
+  },
+  {
+    id: 'frontend',
+    title: 'Frontend Engineering',
+    icon: 'fa-laptop-code',
+    accent: 'border-[#a855f7]',
+    bgAccent: 'bg-[#a855f7]',
+    textAccent: 'text-[#a855f7]',
+    skills: [
+      { id: 'react', name: 'React.js', logo: logo('react', '61DAFB'), fallback: 'fa-brands fa-react', state: 'core', evidence: 'Project delivery', detail: 'Component-driven UI architecture for farmer portals, marketplaces and portfolio systems.', projects: ['FasalSathi', 'KisanSetu'] },
+      { id: 'nextjs', name: 'Next.js', logo: logo('nextdotjs', 'FFFFFF'), fallback: 'fa-solid fa-bolt', state: 'core', evidence: 'Resume + portfolio stack', detail: 'App Router, server-rendered patterns and production-oriented full-stack UI development.', projects: [] },
+      { id: 'tailwind', name: 'Tailwind CSS', logo: logo('tailwindcss', '06B6D4'), fallback: 'fa-solid fa-wind', state: 'core', evidence: 'Project delivery', detail: 'Utility-first styling used to build responsive, high-contrast interfaces quickly.', projects: ['KisanSetu', 'Apex Photo Club'] },
+      { id: 'vite', name: 'Vite', logo: logo('vite', '646CFF'), fallback: 'fa-solid fa-bolt', state: 'core', evidence: 'Current portfolio runtime', detail: 'Fast development and production build tooling for the current React portfolio.', projects: [] },
+    ],
+  },
+  {
+    id: 'backend',
+    title: 'Backend Engineering',
+    icon: 'fa-server',
+    accent: 'border-[#10b981]',
+    bgAccent: 'bg-[#10b981]',
+    textAccent: 'text-[#10b981]',
+    skills: [
+      { id: 'node', name: 'Node.js', logo: logo('nodedotjs', '5FA04E'), fallback: 'fa-brands fa-node-js', state: 'core', evidence: 'Project delivery', detail: 'Event-driven JavaScript services and API orchestration for MERN and rider-safety workflows.', projects: ['KisanSetu', 'Safe Ride Guardian'] },
+      { id: 'express', name: 'Express.js', logo: logo('express', 'FFFFFF'), fallback: 'fa-solid fa-route', state: 'core', evidence: 'Project delivery', detail: 'Lightweight REST service layer used with Node.js and MongoDB-backed applications.', projects: ['KisanSetu', 'Safe Ride Guardian'] },
+      { id: 'fastapi', name: 'FastAPI', logo: logo('fastapi', '009688'), fallback: 'fa-brands fa-python', state: 'core', evidence: 'AI project delivery', detail: 'Python API layer used for authentication, vision workflows and reminder services.', projects: ['MediSync', 'FasalSathi'] },
+      { id: 'rest', name: 'REST APIs & WebSockets', fallback: 'fa-solid fa-network-wired', state: 'core', evidence: 'Resume skill matrix', detail: 'API contracts and realtime communication patterns for connected full-stack systems.', projects: ['MediSync', 'Safe Ride Guardian'] },
+    ],
+  },
+  {
+    id: 'ai',
+    title: 'Artificial Intelligence & ML',
+    icon: 'fa-brain',
+    accent: 'border-[#a855f7]',
+    bgAccent: 'bg-[#a855f7]',
+    textAccent: 'text-[#a855f7]',
+    skills: [
+      { id: 'tensorflow', name: 'TensorFlow', logo: logo('tensorflow', 'FF6F00'), fallback: 'fa-solid fa-network-wired', state: 'core', evidence: 'FasalSathi project', detail: 'CNN-based plant disease detection pipeline with image preprocessing.', projects: ['FasalSathi'] },
+      { id: 'opencv', name: 'OpenCV', logo: logo('opencv', '5C3EE8'), fallback: 'fa-solid fa-eye', state: 'core', evidence: 'Computer vision projects', detail: 'Image preprocessing and visual extraction for prescriptions and plant pathology.', projects: ['MediSync', 'FasalSathi'] },
+      { id: 'mediapipe', name: 'MediaPipe', logo: logo('mediapipe', '0097A7'), fallback: 'fa-solid fa-person-running', state: 'learning', evidence: 'Learning track', detail: 'Exploration track for lightweight, real-time vision and landmark pipelines.', projects: [] },
+    ],
+  },
+  {
+    id: 'genai',
+    title: 'Generative AI & LLMs',
+    icon: 'fa-wand-magic-sparkles',
+    accent: 'border-[#3b82f6]',
+    bgAccent: 'bg-[#3b82f6]',
+    textAccent: 'text-[#3b82f6]',
+    skills: [
+      { id: 'gemini', name: 'Gemini API / Vision', logo: logo('googlegemini', '8E75B2'), fallback: 'fa-solid fa-sparkles', state: 'core', evidence: 'MediSync project', detail: 'Multimodal extraction for handwritten prescription understanding and structured medication data.', projects: ['MediSync'] },
+      { id: 'vertex', name: 'Vertex AI', logo: logo('googlecloud', '4285F4'), fallback: 'fa-brands fa-google', state: 'core', evidence: 'Google Cloud internship', detail: 'Generative AI application development and Skill Boost lab work during the virtual internship.', projects: [] },
+      { id: 'groq', name: 'Groq API', logo: logo('groq', 'F55036'), fallback: 'fa-solid fa-gauge-high', state: 'core', evidence: 'MediSync project', detail: 'Low-latency Llama inference for conversational reminder escalation.', projects: ['MediSync'] },
+      { id: 'prompt-engineering', name: 'Prompt Engineering', fallback: 'fa-solid fa-terminal', state: 'core', evidence: 'Internship + learning labs', detail: 'Prompt design and evaluation for practical generative AI workflows.', projects: [] },
+      { id: 'langchain', name: 'LangChain', logo: logo('langchain', '1C3C3C'), fallback: 'fa-solid fa-link', state: 'learning', evidence: 'Learning track', detail: 'Exploration track for composable LLM workflows and tool-using applications.', projects: [] },
+      { id: 'rag', name: 'RAG', fallback: 'fa-solid fa-magnifying-glass', state: 'learning', evidence: 'Learning track', detail: 'Exploration track for grounding language models with retrieval-backed context.', projects: [] },
+    ],
+  },
+  {
+    id: 'mobile',
+    title: 'Mobile Application Development',
+    icon: 'fa-mobile-screen-button',
+    accent: 'border-[#facc15]',
+    bgAccent: 'bg-[#facc15]',
+    textAccent: 'text-[#facc15]',
+    skills: [
+      { id: 'react-native', name: 'React Native', logo: logo('react', '61DAFB'), fallback: 'fa-brands fa-react', state: 'core', evidence: 'Mobile projects', detail: 'Cross-platform application development for medication and rider-safety workflows.', projects: ['MediSync', 'Safe Ride Guardian'] },
+      { id: 'expo', name: 'Expo', logo: logo('expo', 'FFFFFF'), fallback: 'fa-solid fa-mobile-screen', state: 'core', evidence: 'Resume skill matrix', detail: 'Mobile development workflow used alongside React Native for rapid iteration.', projects: ['MediSync', 'Safe Ride Guardian'] },
+      { id: 'geolocation', name: 'Geolocation API', fallback: 'fa-solid fa-location-dot', state: 'core', evidence: 'Safe Ride Guardian project', detail: 'Location telemetry and emergency beacon context for rider-safety scenarios.', projects: ['Safe Ride Guardian'] },
+    ],
+  },
+  {
+    id: 'databases',
+    title: 'Databases & Data Management',
+    icon: 'fa-database',
+    accent: 'border-[#10b981]',
+    bgAccent: 'bg-[#10b981]',
+    textAccent: 'text-[#10b981]',
+    skills: [
+      { id: 'mongodb', name: 'MongoDB', logo: logo('mongodb', '47A248'), fallback: 'fa-solid fa-database', state: 'core', evidence: 'Project delivery', detail: 'Document data modeling for AI, agriculture and marketplace applications.', projects: ['MediSync', 'FasalSathi', 'KisanSetu'] },
+      { id: 'sql', name: 'SQL', fallback: 'fa-solid fa-table', state: 'core', evidence: 'HackerRank certification', detail: 'Relational querying foundation supported by the SQL (Basic) certification.', projects: [] },
+      { id: 'sqlite', name: 'SQLite', logo: logo('sqlite', '003B57'), fallback: 'fa-solid fa-table', state: 'learning', evidence: 'Learning track', detail: 'Exploration track for local-first and lightweight relational application storage.', projects: [] },
+    ],
+  },
+  {
+    id: 'cloud',
+    title: 'Cloud & Deployment',
+    icon: 'fa-cloud-arrow-up',
+    accent: 'border-[#facc15]',
+    bgAccent: 'bg-[#facc15]',
+    textAccent: 'text-[#facc15]',
+    skills: [
+      { id: 'gcp', name: 'Google Cloud', logo: logo('googlecloud', '4285F4'), fallback: 'fa-brands fa-google', state: 'core', evidence: 'Internship + projects', detail: 'Cloud deployment and Vertex AI experience across internship and project work.', projects: ['MediSync', 'FasalSathi'] },
+      { id: 'aws', name: 'AWS Cloud Foundations', logo: logo('amazonaws', 'FF9900'), fallback: 'fa-brands fa-aws', state: 'core', evidence: 'AWS Academy credential', detail: 'Foundational AWS cloud knowledge supported by the AWS Academy certification.', projects: [] },
+      { id: 'firebase', name: 'Firebase', logo: logo('firebase', 'FFCA28'), fallback: 'fa-solid fa-fire', state: 'core', evidence: 'MediSync project', detail: 'Cloud messaging and supporting services for mobile reminder workflows.', projects: ['MediSync'] },
+      { id: 'docker', name: 'Docker', logo: logo('docker', '2496ED'), fallback: 'fa-brands fa-docker', state: 'core', evidence: 'Resume skill matrix', detail: 'Container-oriented development and deployment workflow knowledge.', projects: [] },
+      { id: 'vercel', name: 'Vercel', logo: logo('vercel', 'FFFFFF'), fallback: 'fa-solid fa-triangle-exclamation', state: 'learning', evidence: 'Learning track', detail: 'Exploration track for managed frontend deployment and edge delivery.', projects: [] },
+    ],
+  },
+  {
+    id: 'security',
+    title: 'Authentication & Security',
+    icon: 'fa-shield-halved',
+    accent: 'border-[#3b82f6]',
+    bgAccent: 'bg-[#3b82f6]',
+    textAccent: 'text-[#3b82f6]',
+    skills: [
+      { id: 'jwt', name: 'JWT', logo: logo('jsonwebtokens', 'D63AFF'), fallback: 'fa-solid fa-key', state: 'core', evidence: 'MediSync + KisanSetu', detail: 'Token-based authentication used to protect API-backed application workflows.', projects: ['MediSync', 'KisanSetu'] },
+      { id: 'api-security', name: 'Secure API Sessions', fallback: 'fa-solid fa-lock', state: 'core', evidence: 'Backend project architecture', detail: 'Authentication-aware service design and protected application routes.', projects: ['MediSync', 'KisanSetu'] },
+    ],
+  },
+  {
+    id: 'tools',
+    title: 'Developer Tools',
+    icon: 'fa-screwdriver-wrench',
+    accent: 'border-[#a855f7]',
+    bgAccent: 'bg-[#a855f7]',
+    textAccent: 'text-[#a855f7]',
+    skills: [
+      { id: 'git', name: 'Git', logo: logo('git', 'F05032'), fallback: 'fa-brands fa-git-alt', state: 'core', evidence: 'All repositories', detail: 'Version control and iterative development across portfolio and project repositories.', projects: ['MediSync', 'FasalSathi', 'KisanSetu', 'Safe Ride Guardian', 'Apex Photo Club'] },
+      { id: 'github', name: 'GitHub', logo: logo('github', 'FFFFFF'), fallback: 'fa-brands fa-github', state: 'core', evidence: 'Public project repositories', detail: 'Repository collaboration, source hosting and project delivery.', projects: ['MediSync', 'FasalSathi', 'KisanSetu', 'Safe Ride Guardian', 'Apex Photo Club'] },
+      { id: 'postman', name: 'Postman', logo: logo('postman', 'FF6C37'), fallback: 'fa-solid fa-paper-plane', state: 'core', evidence: 'Resume skill matrix', detail: 'API inspection and request testing during backend development.', projects: [] },
+    ],
+  },
+  {
+    id: 'design',
+    title: 'UI/UX & Motion Design',
+    icon: 'fa-pen-ruler',
+    accent: 'border-[#a855f7]',
+    bgAccent: 'bg-[#a855f7]',
+    textAccent: 'text-[#a855f7]',
+    skills: [
+      { id: 'html-css', name: 'HTML5 & CSS3', logo: logo('html5', 'E34F26'), fallback: 'fa-brands fa-html5', state: 'core', evidence: 'Apex Photo Club + portfolio', detail: 'Responsive layout, grid systems and visual hierarchy for interface-heavy experiences.', projects: ['Apex Photo Club'] },
+      { id: 'uiux', name: 'UI/UX Systems', fallback: 'fa-solid fa-object-group', state: 'core', evidence: 'Apex Photo Club + portfolio', detail: 'Interface composition, responsive behavior and interaction clarity.', projects: ['Apex Photo Club'] },
+      { id: 'framer-motion', name: 'Framer Motion', logo: logo('framer', '0055FF'), fallback: 'fa-solid fa-wand-magic-sparkles', state: 'learning', evidence: 'Learning track', detail: 'Exploration track for declarative motion systems and interaction choreography.', projects: [] },
+    ],
+  },
+];
+
+export const architectureNodes = [
+  { id: 'interface', title: 'User Interface', icon: 'fa-display', stack: 'React · Next.js · React Native', detail: 'Responsive web and mobile surfaces capture intent and present product workflows.', accent: '#3b82f6' },
+  { id: 'frontend-layer', title: 'Frontend Layer', icon: 'fa-layer-group', stack: 'Components · State · Tailwind', detail: 'Reusable UI systems coordinate state, validation and user feedback.', accent: '#a855f7' },
+  { id: 'api-layer', title: 'Backend APIs', icon: 'fa-server', stack: 'Node · Express · FastAPI', detail: 'Service boundaries expose REST endpoints and application workflows.', accent: '#10b981' },
+  { id: 'ai-engine', title: 'AI Engine', icon: 'fa-brain', stack: 'Gemini · Vertex AI · Groq', detail: 'Optional intelligence layer for vision, generation, classification and automation.', accent: '#a855f7' },
+  { id: 'data-layer', title: 'Data Layer', icon: 'fa-database', stack: 'MongoDB · SQL · Firebase', detail: 'Persistent data and messaging services support product state and notifications.', accent: '#10b981' },
+  { id: 'security-layer', title: 'Auth & Security', icon: 'fa-shield-halved', stack: 'JWT · Protected routes', detail: 'Identity and authorization boundaries protect the application surface.', accent: '#3b82f6' },
+  { id: 'cloud-layer', title: 'Cloud Deployment', icon: 'fa-cloud-arrow-up', stack: 'Google Cloud · AWS · Docker', detail: 'Deployment and runtime services carry the system from local development to delivery.', accent: '#facc15' },
+];
+
+export const workflowSteps = [
+  { id: 'discover', label: 'Discover', detail: 'Frame the user problem, constraints and measurable outcome.', icon: 'fa-compass' },
+  { id: 'design', label: 'Design', detail: 'Shape the interface, data contract and system boundaries.', icon: 'fa-pen-ruler' },
+  { id: 'develop', label: 'Develop', detail: 'Connect frontend, APIs, AI services and persistent data.', icon: 'fa-code' },
+  { id: 'test', label: 'Test', detail: 'Validate behavior, edge cases, security boundaries and responsive states.', icon: 'fa-flask' },
+  { id: 'deploy', label: 'Deploy', detail: 'Containerize and deliver a reliable cloud-ready production path.', icon: 'fa-rocket' },
+  { id: 'improve', label: 'Improve', detail: 'Measure feedback, refine the system and keep the product maintainable.', icon: 'fa-arrows-rotate' },
+];

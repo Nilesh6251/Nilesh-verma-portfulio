@@ -2,47 +2,65 @@ import { useState, useEffect } from 'react';
 import { playCyberBeep } from '../utils/audio';
 
 const Navbar = ({ onOpenResume }) => {
+  const isSubPage = window.location.pathname.startsWith('/projects/') || window.location.pathname.startsWith('/services/');
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [activeSection, setActiveSection] = useState(isSubPage ? '' : 'home');
 
   useEffect(() => {
+    const sections = ['home', 'about', 'services', 'stack', 'projects', 'experience', 'contact'];
+    let frameId;
+
     const handleScroll = () => {
-      setScrolled(window.scrollY > 60);
-      const sections = ['home', 'about', 'stack', 'projects', 'experience', 'contact'];
-      let current = 'home';
-      sections.forEach(s => {
-        const el = document.getElementById(s);
-        if (el && window.scrollY >= el.offsetTop - 180) current = s;
+      cancelAnimationFrame(frameId);
+      frameId = requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 60);
+        if (isSubPage) {
+          setActiveSection('');
+          return;
+        }
+        let current = 'home';
+        sections.forEach((sectionId) => {
+          const element = document.getElementById(sectionId);
+          if (element && window.scrollY >= element.offsetTop - 220) current = sectionId;
+        });
+        setActiveSection(current);
       });
-      setActiveSection(current);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frameId);
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [isSubPage]);
 
   const navLinks = [
-    { id: 'home', label: 'Home' },
-    { id: 'about', label: 'About' },
-    { id: 'stack', label: 'Tech Stack' },
-    { id: 'projects', label: 'Projects' },
-    { id: 'experience', label: 'Experience' },
-    { id: 'contact', label: 'Contact' },
+    { id: 'home', label: 'Home', accent: '#3b82f6', tint: 'rgba(59, 130, 246, .12)' },
+    { id: 'about', label: 'About', accent: '#a855f7', tint: 'rgba(168, 85, 247, .12)' },
+    { id: 'services', label: 'Services', accent: '#06b6d4', tint: 'rgba(6, 182, 212, .12)' },
+    { id: 'stack', label: 'Tech Stack', accent: '#10b981', tint: 'rgba(16, 185, 129, .12)' },
+    { id: 'projects', label: 'Projects', accent: '#facc15', tint: 'rgba(250, 204, 21, .12)' },
+    { id: 'experience', label: 'Experience', accent: '#f97316', tint: 'rgba(249, 115, 22, .12)' },
+    { id: 'contact', label: 'Contact', accent: '#ec4899', tint: 'rgba(236, 72, 153, .12)' },
   ];
+  const sectionHref = (sectionId) => `${isSubPage ? '/' : ''}#${sectionId}`;
 
-  const handleNavClick = (id) => {
+  const handleNavClick = (sectionId) => {
     playCyberBeep(700, 'sine', 0.04);
+    setActiveSection(sectionId);
     setMenuOpen(false);
   };
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ${scrolled ? 'bg-[#0a0a0c]/95 backdrop-blur-md border-b-2 border-zinc-800 shadow-[0_4px_20px_rgba(0,0,0,0.8)]' : 'bg-transparent'}`}>
+    <nav className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ${scrolled ? 'bg-[#0a0a0c] border-b-2 border-zinc-800 shadow-[0_4px_20px_rgba(0,0,0,0.8)]' : 'bg-transparent'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-[72px]">
           
           {/* Logo */}
           <a 
-            href="#home" 
+            href={sectionHref('home')}
             onClick={() => playCyberBeep(900, 'sine', 0.05)}
             className="flex items-center gap-3 group"
           >
@@ -64,13 +82,11 @@ const Navbar = ({ onOpenResume }) => {
             {navLinks.map(link => (
               <a 
                 key={link.id} 
-                href={`#${link.id}`} 
+                href={sectionHref(link.id)}
                 onClick={() => handleNavClick(link.id)}
-                className={`font-['Fira_Code'] font-bold uppercase tracking-wider text-xs transition-all px-3 py-1.5 border-2 ${
-                  activeSection === link.id 
-                    ? 'border-[#3b82f6] text-[#3b82f6] bg-[#3b82f6]/10 shadow-[3px_3px_0px_#3b82f6]' 
-                    : 'border-transparent text-gray-400 hover:text-white hover:border-zinc-700'
-                }`}
+                aria-current={activeSection === link.id ? 'page' : undefined}
+                style={{ '--nav-accent': link.accent, '--nav-tint': link.tint }}
+                className={`nav-link font-['Fira_Code'] font-bold uppercase tracking-wider text-xs px-3 py-1.5 ${activeSection === link.id ? 'nav-link-active' : ''}`}
               >
                 {link.label}
               </a>
@@ -90,15 +106,6 @@ const Navbar = ({ onOpenResume }) => {
               <i className="fa-regular fa-file-lines text-xs"></i>
               <span>RESUME</span>
             </button>
-
-            {/* Hire Me CTA */}
-            <a 
-              href="#contact" 
-              onClick={() => playCyberBeep(850, 'sine')}
-              className="neo-btn hidden sm:inline-flex px-5 py-2 text-xs font-black"
-            >
-              HIRE ME
-            </a>
 
             {/* Mobile Menu Hamburger */}
             <button 
@@ -122,24 +129,15 @@ const Navbar = ({ onOpenResume }) => {
           {navLinks.map(link => (
             <a 
               key={link.id} 
-              href={`#${link.id}`} 
+              href={sectionHref(link.id)}
               onClick={() => handleNavClick(link.id)} 
-              className={`py-2.5 px-4 border-2 font-['Fira_Code'] font-bold uppercase tracking-wider text-xs ${
-                activeSection === link.id 
-                  ? 'border-[#3b82f6] text-[#3b82f6] bg-[#3b82f6]/10' 
-                  : 'border-transparent text-gray-300'
-              }`}
+              aria-current={activeSection === link.id ? 'page' : undefined}
+              style={{ '--nav-accent': link.accent, '--nav-tint': link.tint }}
+              className={`nav-link w-full justify-between py-2.5 px-4 font-['Fira_Code'] font-bold uppercase tracking-wider text-xs ${activeSection === link.id ? 'nav-link-active' : ''}`}
             >
               {link.label}
             </a>
           ))}
-          <a 
-            href="#contact" 
-            onClick={() => handleNavClick('contact')} 
-            className="neo-btn text-center py-2.5 text-xs font-black mt-2"
-          >
-            HIRE ME NOW
-          </a>
         </div>
       )}
     </nav>

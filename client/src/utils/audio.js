@@ -34,7 +34,7 @@ export const playCyberBeep = (freq = 800, type = 'sine', duration = 0.08) => {
 
     osc.start();
     osc.stop(ctx.currentTime + duration);
-  } catch (e) {
+  } catch {
     // Audio context may be blocked before interaction
   }
 };
@@ -58,5 +58,5 @@ export const playSuccessBeep = () => {
       osc.start(now + idx * 0.06);
       osc.stop(now + idx * 0.06 + 0.14);
     });
-  } catch (e) {}
+  } catch {}
 };

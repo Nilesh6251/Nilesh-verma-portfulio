@@ -1,164 +1,80 @@
-import { playCyberBeep } from '../utils/audio';
-import { resumeData } from '../data/portfolioData';
+import ScrollReveal from './ScrollReveal';
+import ScrollTypewriter from './ScrollTypewriter';
 
-const Experience = () => {
-  const timelineItems = [
-    {
-      year: '2025',
-      category: 'INDUSTRY INTERNSHIP',
-      title: 'Google Cloud Generative AI Virtual Internship',
-      organization: 'SmartBridge · Supported by Google Cloud · Remote',
-      tech: 'Python, Vertex AI, BigQuery, Cloud Functions',
-      bullets: [
-        'Built and deployed generative AI applications using Vertex AI on Google Cloud.',
-        'Completed multiple Google Cloud Skill Boost labs covering prompt engineering and LLM fundamentals.',
-        'Applied cloud deployment workflows to real-world, AI-driven solutions.'
-      ],
-      skills: ['Python', 'Vertex AI', 'BigQuery', 'Cloud Functions', 'Google Cloud', 'Prompt Engineering'],
-      badge: 'VERIFIED GOOGLE CLOUD SKILL BOOST',
-      color: 'border-[#3b82f6]',
-      bgYear: 'bg-[#3b82f6]',
-      shadow: '!shadow-[6px_6px_0px_#3b82f6]'
-    },
-    {
-      year: '2025',
-      category: 'NATIONAL HACKATHON',
-      title: '2nd Runner-Up — Internal Smart India Hackathon (SIH 2025)',
-      organization: 'Bansal Institute of Science & Technology, Bhopal',
-      tech: 'Python, FastAPI, TensorFlow, OpenCV, React, MongoDB',
-      bullets: [
-        'Engineered FasalSathi — AI-powered agriculture platform for crop recommendation and plant disease detection.',
-        'Implemented computer vision models using TensorFlow and OpenCV to diagnose crop pathologies.',
-        'Integrated live meteorological data APIs and built farmer-facing dashboards.'
-      ],
-      skills: ['TensorFlow', 'FastAPI', 'Computer Vision', 'React.js', 'MongoDB'],
-      badge: '2ND RUNNER-UP TROPHY',
-      color: 'border-[#facc15]',
-      bgYear: 'bg-[#facc15]',
-      shadow: '!shadow-[6px_6px_0px_#facc15]'
-    },
-    {
-      year: '2024 – 2028',
-      category: 'UNDERGRADUATE DEGREE',
-      title: 'B.Tech in Information Technology',
-      organization: 'Bansal Institute of Science & Technology, Bhopal, Madhya Pradesh',
-      tech: 'C, C++, Data Structures, Database Systems (SQL), Operating Systems',
-      bullets: [
-        'Current Academic Standing: CGPA: 6.8 / 10.0 (through Semester III).',
-        'Specializing in Artificial Intelligence, Cloud Computing, and Full-Stack Web Architecture.',
-        'Active technical builder participating in competitive hackathons and open-source software.'
-      ],
-      skills: ['B.Tech IT', 'CGPA: 6.8', 'DSA', 'SQL', 'Computer Networks'],
-      badge: 'CURRENTLY ENROLLED',
-      color: 'border-[#a855f7]',
-      bgYear: 'bg-[#a855f7]',
-      shadow: '!shadow-[6px_6px_0px_#a855f7]'
-    },
-    {
-      year: '2022 & 2024',
-      category: 'SECONDARY EDUCATION',
-      title: 'Higher Secondary & High School Certifications',
-      organization: 'M.P. Board · Sehore, Madhya Pradesh',
-      tech: 'Mathematics, Physics, Chemistry & Computer Foundations',
-      bullets: [
-        'Class XII (2024): Authentic Public H.S. School, Puchama — 80.05% (M.P. Board)',
-        'Class X (2022): Bright Career H. School, Chandbad — 72.40% (M.P. Board)'
-      ],
-      skills: ['Class XII: 80.05%', 'Class X: 72.40%', 'M.P. Board'],
-      badge: 'ACADEMIC MERIT',
-      color: 'border-[#10b981]',
-      bgYear: 'bg-[#10b981]',
-      shadow: '!shadow-[6px_6px_0px_#10b981]'
-    }
-  ];
-
-  return (
-    <section id="experience" className="py-24 relative">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="mb-14 rv">
-          <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 bg-[#10b981] text-black font-['Fira_Code'] font-bold text-xs uppercase border-2 border-black shadow-[3px_3px_0px_#000]">
-            <i className="fa-solid fa-timeline"></i> VERIFIED CHRONOLOGY
-          </div>
-          <h2 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-white mb-4">
-            EXPERIENCE & <span className="text-[#10b981]">EDUCATION</span>
-          </h2>
-          <p className="text-gray-400 font-['Fira_Code'] text-sm uppercase tracking-wider">
-            // FROM OFFICIAL RESUME: GOOGLE CLOUD INTERNSHIP, SIH 2025, AND B.TECH AT BIST
-          </p>
-        </div>
-
-        {/* Timeline Items */}
-        <div className="relative border-l-2 border-zinc-800 ml-3 sm:ml-8 pl-6 sm:pl-10 space-y-12">
-          
-          {timelineItems.map((item, idx) => (
-            <div 
-              key={idx}
-              onMouseEnter={() => playCyberBeep(700 + idx * 80, 'sine', 0.03)}
-              className="relative rv group"
-            >
-              {/* Connector Node */}
-              <div className="absolute -left-[31px] sm:-left-[47px] top-6 w-4 h-4 bg-black border-2 border-white group-hover:bg-[#10b981] group-hover:scale-125 transition-all flex items-center justify-center">
-                <span className="w-1.5 h-1.5 bg-white group-hover:bg-black"></span>
-              </div>
-
-              {/* Neo-Brutalist Card */}
-              <div className={`neo-card p-0 border-2 ${item.color} ${item.shadow} flex flex-col md:flex-row transition-all group-hover:-translate-y-1`}>
-                
-                {/* Year Badge Column */}
-                <div className={`${item.bgYear} text-black p-6 md:w-44 flex flex-col items-center justify-center border-b-2 md:border-b-0 md:border-r-2 border-black shrink-0`}>
-                  <span className="font-['Fira_Code'] font-bold text-[10px] uppercase mb-1 opacity-80">TIMELINE</span>
-                  <div className="font-black text-xl sm:text-2xl text-center tracking-tight leading-tight">
-                    {item.year}
-                  </div>
-                </div>
-
-                {/* Content Box */}
-                <div className="p-6 sm:p-8 flex-1 bg-[#0f0f13] space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-['Fira_Code'] text-xs font-bold text-gray-400 uppercase tracking-wider">
-                      {item.category}
-                    </span>
-                    <span className="px-2 py-0.5 bg-black border border-zinc-700 text-gray-300 font-['Fira_Code'] text-[10px] font-bold uppercase">
-                      {item.badge}
-                    </span>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl sm:text-2xl font-black uppercase text-white mb-1">
-                      {item.title}
-                    </h3>
-                    <p className="font-['Fira_Code'] font-bold text-xs sm:text-sm text-[#3b82f6] uppercase">
-                      {item.organization}
-                    </p>
-                  </div>
-
-                  <ul className="text-xs sm:text-sm text-gray-300 space-y-1.5 leading-relaxed list-disc list-inside">
-                    {item.bullets.map((b, i) => (
-                      <li key={i}>{b}</li>
-                    ))}
-                  </ul>
-
-                  {/* Skills tags */}
-                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-zinc-800">
-                    {item.skills.map(t => (
-                      <span key={t} className="font-['Fira_Code'] text-[11px] font-bold px-2 py-0.5 bg-[#0a0a0c] text-gray-300 border border-zinc-800">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-              </div>
-            </div>
-          ))}
-
-        </div>
-
-      </div>
-    </section>
-  );
+const experienceAccentHex = {
+  'text-[#2f8d46]': '#2f8d46',
+  'text-[#3b82f6]': '#3b82f6',
+  'text-[#a855f7]': '#a855f7',
+  'text-[#10b981]': '#10b981',
 };
+
+const journey = [
+  {
+    year: 'UNDATED',
+    icon: 'fa-code',
+    logo: 'https://cdn.simpleicons.org/geeksforgeeks/2F8D46',
+    label: 'COMMUNITY LEADERSHIP',
+    title: 'GEEKSFORGEEKS CAMPUS AMBASSADOR',
+    organization: 'GEEKSFORGEEKS · CAMPUS MANTRI PROGRAM',
+    color: 'border-[#2f8d46]',
+    accent: 'text-[#2f8d46]',
+    shadow: '#2f8d46',
+    detail: 'Represented GeeksforGeeks on campus, promoting coding culture, technical learning, student engagement and community development through technical initiatives.',
+    skills: ['Leadership', 'Community Building', 'Technical Outreach', 'Student Engagement'],
+  },
+  {
+    year: '2025', icon: 'fa-cloud', label: 'INDUSTRY INTERNSHIP', title: 'Google Cloud Generative AI Virtual Internship', organization: 'SmartBridge · Supported by Google Cloud · Remote', color: 'border-[#3b82f6]', accent: 'text-[#3b82f6]',
+    detail: 'Built and deployed generative AI applications with Vertex AI and completed Skill Boost labs in prompt engineering and LLM fundamentals.',
+    skills: ['Python', 'Vertex AI', 'BigQuery', 'Cloud Functions'],
+  },
+  {
+    year: '2024–2028', icon: 'fa-graduation-cap', label: 'UNDERGRADUATE DEGREE', title: 'B.Tech in Information Technology', organization: 'Bansal Institute of Science & Technology · Bhopal', color: 'border-[#a855f7]', accent: 'text-[#a855f7]',
+    detail: 'Current academic standing: CGPA 6.8 / 10.0 through Semester III, with focus on AI, cloud computing, and full-stack web architecture.',
+    skills: ['B.Tech IT', 'CGPA 6.8', 'DSA', 'SQL'],
+  },
+  {
+    year: '2022–2024', icon: 'fa-school', label: 'SECONDARY EDUCATION', title: 'Higher Secondary & High School', organization: 'M.P. Board · Sehore, Madhya Pradesh', color: 'border-[#10b981]', accent: 'text-[#10b981]',
+    detail: 'Class XII: 80.05% from Authentic Public H.S. School. Class X: 72.40% from Bright Career H. School.',
+    skills: ['Class XII 80.05%', 'Class X 72.40%', 'M.P. Board'],
+  },
+];
+
+const achievements = [
+  { icon: 'fa-trophy', title: '2nd Runner-Up — Internal Smart India Hackathon (SIH) 2025', detail: 'Awarded for engineering FasalSathi, an AI-powered smart agriculture platform with computer vision disease detection and localized farmer advisories.', color: 'border-[#facc15]', accent: 'text-[#facc15]' },
+  { icon: 'fa-cloud', title: 'Google Cloud Skill Boost Badges', detail: 'Earned verified badges across Generative AI, prompt engineering, large language models, and cloud architecture.', color: 'border-[#3b82f6]', accent: 'text-[#3b82f6]' },
+];
+
+const Experience = () => (
+  <section id="experience" className="py-20 sm:py-24 relative">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ScrollReveal className="mb-10">
+        <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 bg-[#10b981] text-black font-['Fira_Code'] font-bold text-xs uppercase border-2 border-black shadow-[3px_3px_0px_#000]"><i className="fa-solid fa-timeline"></i> PROFESSIONAL JOURNEY</div>
+        <h2 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-white mb-3"><ScrollTypewriter text="EXPERIENCE & EDUCATION" speed={38} /></h2>
+        <ScrollTypewriter as="p" text="A concise record of verified work, learning, and technical milestones." speed={12} className="text-gray-400 font-['Fira_Code'] text-sm uppercase tracking-wider" />
+      </ScrollReveal>
+
+      <div className="relative border-l-2 border-zinc-800 ml-3 sm:ml-5 pl-6 sm:pl-8 space-y-5">
+        {journey.map((item, index) => (
+          <ScrollReveal key={item.title} className="relative portfolio-reveal" delay={index * 110} style={{ '--panel-accent': experienceAccentHex[item.accent] || '#10b981' }}>
+          <article className={`experience-card relative bg-[#0f0f13] border-2 ${item.color} p-4 sm:p-5 shadow-[5px_5px_0px_#000]`} style={{ '--experience-accent': experienceAccentHex[item.accent] || '#10b981', '--experience-shadow': item.shadow || '#000', boxShadow: `5px 5px 0 ${item.shadow || '#000'}` }}>
+            <div className={`experience-timeline-icon absolute -left-[35px] sm:-left-[43px] top-5 w-8 h-8 bg-[#0a0a0c] border-2 ${item.color} flex items-center justify-center ${item.accent}`} style={{ boxShadow: `3px 3px 0 ${item.shadow || '#000'}` }}>
+              {item.logo ? <><img src={item.logo} alt="GeeksforGeeks logo" className="h-5 w-5 object-contain" onError={(event) => { event.currentTarget.style.display = 'none'; event.currentTarget.nextElementSibling.style.display = 'block'; }} /><i className={`fa-solid ${item.icon} hidden text-xs`}></i></> : <i className={`fa-solid ${item.icon} text-xs`}></i>}
+            </div>
+            <div className="flex flex-col md:flex-row md:items-start gap-4">
+              <div className="md:w-28 shrink-0"><span className={`font-['Fira_Code'] text-xs font-bold ${item.accent}`}>{item.year}</span><span className="block font-['Fira_Code'] text-[10px] text-gray-500 uppercase mt-1">{item.label}</span></div>
+              <div className="flex-1"><h3 className="text-lg sm:text-xl font-black uppercase text-white"><ScrollTypewriter text={item.title} speed={28} delay={index * 90} /></h3><p className={`font-['Fira_Code'] text-xs font-bold uppercase mt-1 ${item.accent}`}><ScrollTypewriter text={item.organization} speed={16} delay={index * 90 + 100} /></p><ScrollTypewriter as="p" text={item.detail} speed={7} delay={index * 90 + 160} className="text-sm text-gray-300 leading-relaxed mt-3" /><div className="flex flex-wrap gap-1.5 mt-3">{item.skills.map(skill => <span key={skill} className="font-['Fira_Code'] text-[10px] text-gray-300 border border-zinc-700 px-2 py-1">{skill}</span>)}</div></div>
+            </div>
+          </article>
+          </ScrollReveal>
+        ))}
+      </div>
+
+      <ScrollReveal className="mt-12" delay={180}>
+        <div className="flex items-center gap-3 mb-4"><h3 className="text-2xl sm:text-3xl font-black uppercase text-white"><ScrollTypewriter text="SELECTED ACHIEVEMENTS" speed={30} /></h3><span className="h-2 w-2 bg-[#facc15]"></span></div>
+        <div className="grid md:grid-cols-2 gap-4">{achievements.map((item, index) => <ScrollReveal key={item.title} className="h-full portfolio-reveal" delay={index * 100} style={{ '--panel-accent': item.accent === 'text-[#facc15]' ? '#facc15' : '#3b82f6' }}><article className={`h-full bg-[#0f0f13] border-2 ${item.color} p-4 shadow-[4px_4px_0px_#000]`}><div className="flex gap-3"><span className={`w-9 h-9 shrink-0 border-2 border-black bg-[#0a0a0c] flex items-center justify-center ${item.accent}`}><i className={`fa-solid ${item.icon}`}></i></span><div><h4 className="text-sm font-bold text-white leading-snug"><ScrollTypewriter text={item.title} speed={15} delay={index * 100} /></h4><ScrollTypewriter as="p" text={item.detail} speed={7} delay={index * 100 + 100} className="text-xs text-gray-400 leading-relaxed mt-2" /></div></div></article></ScrollReveal>)}</div>
+      </ScrollReveal>
+    </div>
+  </section>
+);
 
 export default Experience;

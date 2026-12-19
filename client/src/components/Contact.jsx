@@ -1,244 +1,83 @@
 import { useState } from 'react';
 import { playCyberBeep, playSuccessBeep } from '../utils/audio';
+import ScrollReveal from './ScrollReveal';
+import ScrollTypewriter from './ScrollTypewriter';
 
 const Contact = () => {
   const [copied, setCopied] = useState('');
-  const [formState, setFormState] = useState('idle');
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
 
-  const copyToClipboard = (text, type) => {
+  const copyToClipboard = async (text, type) => {
     playSuccessBeep();
-    navigator.clipboard.writeText(text).then(() => {
-      setCopied(type);
-      setTimeout(() => setCopied(''), 3000);
-    });
+    setCopied(type);
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const fallback = document.createElement('textarea');
+      fallback.value = text;
+      fallback.setAttribute('readonly', '');
+      fallback.style.position = 'fixed';
+      fallback.style.opacity = '0';
+      document.body.appendChild(fallback);
+      fallback.select();
+      document.execCommand('copy');
+      fallback.remove();
+    } finally {
+      setTimeout(() => setCopied(''), 2500);
+    }
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    playCyberBeep(900, 'square', 0.1);
-    setFormState('sending');
-    setTimeout(() => {
-      playSuccessBeep();
-      setFormState('success');
-      setFormData({ name: '', email: '', message: '' });
-      setTimeout(() => setFormState('idle'), 5000);
-    }, 1200);
+  const rows = [
+    { id: 'email', number: '01', label: 'EMAIL ADDRESS', value: 'nileshverma0052@gmail.com', icon: 'fa-envelope', color: 'yellow', action: 'COPY' },
+    { id: 'phone', number: '02', label: 'PHONE & WHATSAPP', value: '+91 9754512932', icon: 'fa-phone', color: 'green', action: 'COPY' },
+    { id: 'github', number: '03', label: 'GITHUB PROFILE', value: 'Nilesh6251', icon: 'fa-github', color: 'white', href: 'https://github.com/Nilesh6251', action: 'OPEN' },
+    { id: 'linkedin', number: '04', label: 'LINKEDIN PROFILE', value: 'nilesh-verma', icon: 'fa-linkedin', color: 'blue', href: 'https://www.linkedin.com/in/nilesh-verma-9845a3266', action: 'OPEN' },
+  ];
+
+  const colors = {
+    yellow: 'bg-[#facc15] text-black',
+    green: 'bg-[#10b981] text-black',
+    blue: 'bg-[#3b82f6] text-black',
+    white: 'bg-white text-black',
   };
 
   return (
-    <section id="contact" className="py-24 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header */}
-        <div className="mb-14 rv">
-          <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 bg-[#3b82f6] text-black font-['Fira_Code'] font-bold text-xs uppercase border-2 border-black shadow-[3px_3px_0px_#000]">
-            <i className="fa-regular fa-paper-plane"></i> DIRECT COMMS
+    <section id="contact" className="py-20 sm:py-24 relative">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ScrollReveal className="mb-10">
+          <div className="font-['Fira_Code'] text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">
+            DIRECT COMMS // CONTACT DIRECTORY
           </div>
-          <h2 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-white mb-4">
-            INITIATE <span className="text-[#3b82f6]">CONTACT</span>
-          </h2>
-          <p className="text-gray-400 font-['Fira_Code'] text-sm uppercase tracking-wider">
-            // OPEN TO FULL-STACK & AI DEVELOPER OPPORTUNITIES, FREELANCE & COLLABORATIONS
-          </p>
-        </div>
+          <h2 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-white"><ScrollTypewriter text="GET IN TOUCH" speed={42} /><span className="text-[#3b82f6]"><ScrollTypewriter text="." speed={42} delay={420} /></span></h2>
+          <ScrollTypewriter as="p" text="Available for full-stack and AI developer opportunities, freelance work, and meaningful collaborations." speed={10} delay={100} className="mt-4 max-w-2xl text-gray-400 font-['Fira_Code'] text-sm leading-relaxed" />
+        </ScrollReveal>
 
-        <div className="grid lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Left Side: Contact Direct Cards */}
-          <div className="lg:col-span-6 space-y-6 rv">
-            
-            {/* Email Box */}
-            <div 
-              className="neo-card p-0 border-[#facc15] !shadow-[6px_6px_0px_#facc15] cursor-pointer group transition-all hover:-translate-y-1"
-              onClick={() => copyToClipboard('nileshverma0052@gmail.com', 'email')}
-            >
-              <div className="bg-[#facc15] text-black font-black uppercase px-6 py-3.5 border-b-2 border-black flex justify-between items-center text-base sm:text-lg group-hover:bg-white transition-colors">
-                <span className="flex items-center gap-2">
-                  <i className="fa-solid fa-envelope"></i>
-                  <span>PRIMARY EMAIL</span>
-                </span>
-                <span className="font-['Fira_Code'] text-xs font-bold bg-black text-[#facc15] px-2 py-0.5">
-                  CLICK TO COPY
-                </span>
+        <ScrollReveal className="portfolio-reveal" style={{ '--panel-accent': '#3b82f6' }}>
+        <div className="border-2 border-white bg-[#0f0f13] shadow-[8px_8px_0px_#3b82f6]">
+          {rows.map((row, index) => (
+            <div key={row.id} className={`flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 p-4 sm:p-5 ${index < rows.length - 1 ? 'border-b-2 border-zinc-700' : ''}`}>
+              <div className={`w-14 h-14 shrink-0 flex items-center justify-center border-2 border-black text-xl ${colors[row.color]}`}>
+                <i className={`${row.icon === 'fa-github' || row.icon === 'fa-linkedin' ? 'fa-brands' : 'fa-solid'} ${row.icon}`}></i>
               </div>
-              <div className="bg-[#0f0f13] p-6 sm:p-8 flex items-center justify-between gap-4">
-                <div>
-                  <div className="font-['Fira_Code'] font-bold text-xs text-[#facc15] mb-1 uppercase">24-HOUR RESPONSE RATE</div>
-                  <div className="text-lg sm:text-2xl font-black text-white group-hover:text-[#facc15] transition-colors break-all">
-                    nileshverma0052@gmail.com
-                  </div>
-                </div>
-                {copied === 'email' ? (
-                  <span className="font-['Fira_Code'] font-bold text-xs bg-[#facc15] text-black px-3 py-1.5 border-2 border-black animate-bounce shrink-0">
-                    COPIED!
-                  </span>
-                ) : (
-                  <i className="fa-regular fa-copy text-xl text-gray-500 group-hover:text-white transition-colors shrink-0"></i>
-                )}
+              <div className="sm:w-36 shrink-0">
+                <div className="font-['Fira_Code'] text-xs font-bold text-[#3b82f6]">{row.number}</div>
+                <div className="font-['Fira_Code'] text-xs font-bold text-gray-400 uppercase">{row.label}</div>
               </div>
-            </div>
-
-            {/* Phone Box */}
-            <div 
-              className="neo-card p-0 border-[#10b981] !shadow-[6px_6px_0px_#10b981] cursor-pointer group transition-all hover:-translate-y-1"
-              onClick={() => copyToClipboard('+919754512932', 'phone')}
-            >
-              <div className="bg-[#10b981] text-black font-black uppercase px-6 py-3.5 border-b-2 border-black flex justify-between items-center text-base sm:text-lg group-hover:bg-white transition-colors">
-                <span className="flex items-center gap-2">
-                  <i className="fa-solid fa-phone"></i>
-                  <span>DIRECT PHONE / WHATSAPP</span>
-                </span>
-                <span className="font-['Fira_Code'] text-xs font-bold bg-black text-[#10b981] px-2 py-0.5">
-                  CLICK TO COPY
-                </span>
-              </div>
-              <div className="bg-[#0f0f13] p-6 sm:p-8 flex items-center justify-between gap-4">
-                <div>
-                  <div className="font-['Fira_Code'] font-bold text-xs text-[#10b981] mb-1 uppercase">AVAILABLE 10:00 - 20:00 IST</div>
-                  <div className="text-lg sm:text-2xl font-black text-white group-hover:text-[#10b981] transition-colors">
-                    +91 9754512932
-                  </div>
-                </div>
-                {copied === 'phone' ? (
-                  <span className="font-['Fira_Code'] font-bold text-xs bg-[#10b981] text-black px-3 py-1.5 border-2 border-black animate-bounce shrink-0">
-                    COPIED!
-                  </span>
-                ) : (
-                  <i className="fa-regular fa-copy text-xl text-gray-500 group-hover:text-white transition-colors shrink-0"></i>
-                )}
-              </div>
-            </div>
-
-            {/* Social Grid */}
-            <div className="grid grid-cols-2 gap-4">
-              <a 
-                href="https://github.com/Nilesh6251" 
-                target="_blank" 
-                rel="noreferrer" 
-                onClick={() => playCyberBeep(850, 'sine')}
-                className="neo-btn py-4 text-xs font-black !bg-white !text-black !shadow-[4px_4px_0px_#fff]"
-              >
-                GITHUB PROFILE <i className="fa-brands fa-github ml-1.5 text-sm"></i>
-              </a>
-
-              <a 
-                href="https://www.linkedin.com/in/nilesh-verma-9845a3266" 
-                target="_blank" 
-                rel="noreferrer" 
-                onClick={() => playCyberBeep(950, 'sine')}
-                className="neo-btn py-4 text-xs font-black !bg-[#3b82f6] !text-black !shadow-[4px_4px_0px_#3b82f6]"
-              >
-                LINKEDIN NETWORK <i className="fa-brands fa-linkedin ml-1.5 text-sm"></i>
-              </a>
-            </div>
-
-            {/* Location Pill */}
-            <div className="bg-[#0f0f13] border-2 border-zinc-800 p-4 font-['Fira_Code'] text-xs text-gray-400 flex items-center justify-between">
-              <span className="flex items-center gap-2">
-                <i className="fa-solid fa-location-dot text-red-500"></i>
-                <span>LOCATION: Bhopal, Madhya Pradesh, India (IST / UTC+5:30)</span>
-              </span>
-              <span className="text-emerald-400 font-bold">● REMOTE READY</span>
-            </div>
-
-          </div>
-
-          {/* Right Side: Message Dispatch Form */}
-          <div className="lg:col-span-6 neo-card p-0 border-white !shadow-[8px_8px_0px_#fff] rv">
-            <div className="bg-white text-black font-black uppercase px-6 py-3.5 border-b-2 border-black flex justify-between items-center text-base sm:text-lg">
-              <span className="flex items-center gap-2">
-                <i className="fa-solid fa-paper-plane"></i>
-                <span>DISPATCH MESSAGE</span>
-              </span>
-              <span className="font-['Fira_Code'] text-xs font-bold bg-black text-white px-2 py-0.5">
-                ENCRYPTED
-              </span>
-            </div>
-
-            <div className="bg-[#0f0f13] p-6 sm:p-8">
-              {formState === 'success' ? (
-                <div className="py-12 text-center space-y-4">
-                  <div className="w-16 h-16 bg-[#10b981] text-black border-2 border-black flex items-center justify-center mx-auto text-3xl font-black shadow-[4px_4px_0px_#000]">
-                    ✓
-                  </div>
-                  <h3 className="text-2xl font-black uppercase text-white">TRANSMISSION RECEIVED!</h3>
-                  <p className="text-gray-300 font-['Fira_Code'] text-sm max-w-sm mx-auto">
-                    Thanks for reaching out! Nilesh has received your dispatch and will reply to your email shortly.
-                  </p>
-                  <button 
-                    onClick={() => setFormState('idle')}
-                    className="neo-btn px-6 py-2.5 text-xs font-black mt-4"
-                  >
-                    SEND ANOTHER MESSAGE
-                  </button>
-                </div>
+              <ScrollTypewriter text={row.value} speed={18} delay={120 + index * 100} className="flex-1 min-w-0 font-black text-base sm:text-xl text-white break-words" />
+              {row.href ? (
+                <a href={row.href} target="_blank" rel="noreferrer" onClick={() => playCyberBeep(850, 'sine')} className="border-2 border-white px-4 py-2 font-['Fira_Code'] text-xs font-bold text-white text-center">{row.action} ↗</a>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div>
-                    <label className="font-['Fira_Code'] font-bold text-xs uppercase mb-1.5 block text-gray-300">
-                      YOUR NAME *
-                    </label>
-                    <input 
-                      type="text" 
-                      required 
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="e.g. Alex Vance"
-                      className="w-full bg-[#0a0a0c] text-white border-2 border-white p-3 font-medium text-sm focus:outline-none focus:border-[#3b82f6] shadow-[3px_3px_0px_#fff] focus:shadow-[3px_3px_0px_#3b82f6] transition-all font-['Space_Grotesk']"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="font-['Fira_Code'] font-bold text-xs uppercase mb-1.5 block text-gray-300">
-                      YOUR EMAIL *
-                    </label>
-                    <input 
-                      type="email" 
-                      required 
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="e.g. alex@example.com"
-                      className="w-full bg-[#0a0a0c] text-white border-2 border-white p-3 font-medium text-sm focus:outline-none focus:border-[#3b82f6] shadow-[3px_3px_0px_#fff] focus:shadow-[3px_3px_0px_#3b82f6] transition-all font-['Space_Grotesk']"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="font-['Fira_Code'] font-bold text-xs uppercase mb-1.5 block text-gray-300">
-                      MESSAGE / PROJECT BRIEF *
-                    </label>
-                    <textarea 
-                      rows="4" 
-                      required 
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Tell me about your project, timeline, or role..."
-                      className="w-full bg-[#0a0a0c] text-white border-2 border-white p-3 font-medium text-sm focus:outline-none focus:border-[#3b82f6] shadow-[3px_3px_0px_#fff] focus:shadow-[3px_3px_0px_#3b82f6] transition-all font-['Space_Grotesk'] resize-none"
-                    ></textarea>
-                  </div>
-
-                  <button 
-                    type="submit" 
-                    disabled={formState === 'sending'}
-                    className="w-full neo-btn py-4 text-xs sm:text-sm font-black disabled:opacity-50"
-                  >
-                    {formState === 'sending' ? (
-                      <span className="flex items-center justify-center gap-2">
-                        <span className="animate-spin">⚙</span> TRANSMITTING DISPATCH...
-                      </span>
-                    ) : (
-                      <span className="flex items-center justify-center gap-2">
-                        <span>TRANSMIT DISPATCH</span>
-                        <i className="fa-solid fa-paper-plane"></i>
-                      </span>
-                    )}
-                  </button>
-                </form>
+                <button onClick={() => copyToClipboard(row.id === 'email' ? row.value : '+919754512932', row.id)} className="border-2 border-[#facc15] px-4 py-2 font-['Fira_Code'] text-xs font-bold text-[#facc15]">{copied === row.id ? 'COPIED' : row.action}</button>
               )}
             </div>
-          </div>
-
+          ))}
         </div>
+        </ScrollReveal>
+
+        <ScrollReveal className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8" delay={120}>
+          <a href="mailto:nileshverma0052@gmail.com" onClick={() => playCyberBeep(900, 'sine')} className="border-2 border-[#3b82f6] bg-[#3b82f6] text-black px-5 py-4 text-center font-black text-sm shadow-[4px_4px_0px_#fff]">SEND EMAIL <i className="fa-solid fa-paper-plane ml-2"></i></a>
+          <a href="https://wa.me/919754512932" target="_blank" rel="noreferrer" onClick={() => playCyberBeep(950, 'sine')} className="border-2 border-[#10b981] bg-[#10b981] text-black px-5 py-4 text-center font-black text-sm shadow-[4px_4px_0px_#fff]">LET&apos;S CHAT <i className="fa-brands fa-whatsapp ml-2"></i></a>
+        </ScrollReveal>
 
       </div>
     </section>

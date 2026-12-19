@@ -1,186 +1,108 @@
-import { playCyberBeep } from '../utils/audio';
 import { resumeData } from '../data/portfolioData';
+import ScrollReveal from './ScrollReveal';
+import ScrollTypewriter from './ScrollTypewriter';
+import CertificationCard from './CertificationCard';
 
-const About = () => {
-  return (
-    <section id="about" className="py-24 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="mb-14 rv">
-          <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 bg-[#a855f7] text-black font-['Fira_Code'] font-bold text-xs uppercase border-2 border-black shadow-[3px_3px_0px_#000]">
-            <i className="fa-solid fa-user-astronaut"></i> PROFILE & CREDENTIALS
-          </div>
-          <h2 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-white mb-4">
-            ENGINEERING <span className="text-[#a855f7] text-outline-none">BACKGROUND</span>
-          </h2>
-          <p className="text-gray-400 font-['Fira_Code'] text-sm uppercase tracking-wider">
-            // AI & FULL-STACK SOFTWARE DEVELOPER · BHOPAL, INDIA
-          </p>
+const expertise = [
+  { icon: 'fa-layer-group', title: 'FULL-STACK DEVELOPMENT', stack: 'Next.js · React · Node.js', color: 'border-[#3b82f6]', accent: 'text-[#3b82f6]', shadow: '!shadow-[4px_4px_0px_#3b82f6]' },
+  { icon: 'fa-brain', title: 'ARTIFICIAL INTELLIGENCE', stack: 'Vertex AI · Gemini Vision · Python', color: 'border-[#a855f7]', accent: 'text-[#a855f7]', shadow: '!shadow-[4px_4px_0px_#a855f7]' },
+  { icon: 'fa-cloud', title: 'CLOUD TECHNOLOGIES', stack: 'Google Cloud · AWS · Firebase', color: 'border-[#10b981]', accent: 'text-[#10b981]', shadow: '!shadow-[4px_4px_0px_#10b981]' },
+  { icon: 'fa-server', title: 'BACKEND ENGINEERING', stack: 'FastAPI · Express · MongoDB', color: 'border-[#facc15]', accent: 'text-[#facc15]', shadow: '!shadow-[4px_4px_0px_#facc15]' },
+];
+
+const credentials = [
+  ...resumeData.certifications,
+  {
+    title: 'PromptWars × DevLinkHub',
+    subtitle: 'Certificate of Appreciation · Organiser',
+    issuer: 'Google for Developers',
+    date: '15 December 2026',
+    icon: 'fa-google',
+    cardColor: 'border-[#3b82f6]',
+    textColor: 'text-[#3b82f6]',
+    verificationUrl: 'https://certificate.hack2skill.com/verify/2026H2S08PWC-032-O00004',
+    verificationLabel: 'VERIFY CERTIFICATE',
+    preview: true,
+    recipient: 'Nilesh Verma',
+    role: 'Organiser',
+    programme: 'Google for Developers — Build with AI',
+    location: 'Bhopal, Madhya Pradesh, India',
+    credentialId: '2026H2S08PWC-032-O00004',
+    description: 'Recognized for exceptional efforts in organizing and successfully delivering the PromptWars Community Programme, contributing to its smooth execution and overall success.',
+  },
+];
+
+const About = () => (
+  <section id="about" className="py-20 sm:py-24 relative">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ScrollReveal className="mb-10">
+        <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 bg-[#a855f7] text-black font-['Fira_Code'] font-bold text-xs uppercase border-2 border-black shadow-[3px_3px_0px_#000]">
+          <i className="fa-solid fa-user-astronaut"></i> PROFILE &amp; CREDENTIALS
         </div>
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-white mb-3">
+          <ScrollTypewriter text="ABOUT ME" speed={42} />
+        </h2>
+        <ScrollTypewriter as="p" text="AI & full-stack developer focused on practical, cloud-deployed software." speed={16} className="text-gray-400 font-['Fira_Code'] text-sm uppercase tracking-wider" />
+      </ScrollReveal>
 
-        <div className="grid lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Main Bio Card */}
-          <div className="lg:col-span-7 neo-card p-6 sm:p-8 bg-[#0f0f13] border-2 border-[#3b82f6] !shadow-[8px_8px_0px_#3b82f6] rv">
-            <div className="flex items-center justify-between mb-6 pb-4 border-b-2 border-zinc-800">
-              <h3 className="text-xl sm:text-2xl font-black uppercase text-white flex items-center gap-3">
-                <span className="w-3 h-3 bg-[#3b82f6]"></span>
-                PROFESSIONAL SUMMARY
-              </h3>
-              <span className="font-['Fira_Code'] text-xs font-bold text-[#3b82f6] uppercase">SYS.ID: NV-2028</span>
-            </div>
-
-            <p className="text-base sm:text-lg font-medium leading-relaxed mb-8 text-gray-200">
-              {resumeData.personal.summary}
-            </p>
-
-            {/* Core Technical Pillars (Replaced formal school list) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-8">
-              <div className="bg-[#0a0a0c] border-2 border-[#3b82f6] p-4 shadow-[3px_3px_0px_#000]">
-                <div className="font-['Fira_Code'] text-[10px] font-bold text-[#3b82f6] uppercase mb-1 flex items-center gap-1.5">
-                  <i className="fa-brands fa-node-js"></i> FULL-STACK ECOSYSTEM
-                </div>
-                <div className="font-black text-white text-base mb-1">
-                  Next.js & Node.js Architecture
-                </div>
-                <div className="text-gray-400 text-xs leading-relaxed">
-                  SSR/SSG React apps, Express async microservices, FastAPI REST backends, and real-time WebSocket pipelines.
-                </div>
-              </div>
-
-              <div className="bg-[#0a0a0c] border-2 border-[#a855f7] p-4 shadow-[3px_3px_0px_#000]">
-                <div className="font-['Fira_Code'] text-[10px] font-bold text-[#a855f7] uppercase mb-1 flex items-center gap-1.5">
-                  <i className="fa-solid fa-brain"></i> APPLIED GENAI
-                </div>
-                <div className="font-black text-white text-base mb-1">
-                  Vertex AI & Gemini Vision
-                </div>
-                <div className="text-gray-400 text-xs leading-relaxed">
-                  Multimodal prescription vision extraction, Groq Llama-3, and conversational voice agents.
-                </div>
-              </div>
-
-              <div className="bg-[#0a0a0c] border-2 border-[#10b981] p-4 shadow-[3px_3px_0px_#000]">
-                <div className="font-['Fira_Code'] text-[10px] font-bold text-[#10b981] uppercase mb-1 flex items-center gap-1.5">
-                  <i className="fa-solid fa-cloud"></i> CLOUD & DEPLOYMENT
-                </div>
-                <div className="font-black text-white text-base mb-1">
-                  GCP, AWS & Docker
-                </div>
-                <div className="text-gray-400 text-xs leading-relaxed">
-                  Serverless Cloud Functions, BigQuery workflows, Firebase auth, and CI/CD pipelines.
-                </div>
-              </div>
-
-              <div className="bg-[#0a0a0c] border-2 border-[#facc15] p-4 shadow-[3px_3px_0px_#000]">
-                <div className="font-['Fira_Code'] text-[10px] font-bold text-[#facc15] uppercase mb-1 flex items-center gap-1.5">
-                  <i className="fa-solid fa-bolt"></i> STATUS & AVAILABILITY
-                </div>
-                <div className="font-black text-white text-base mb-1">
-                  Ready for Internships
-                </div>
-                <div className="text-gray-400 text-xs leading-relaxed">
-                  Available for software development internships and full-stack engineering opportunities.
-                </div>
-              </div>
-            </div>
-
-            {/* Certifications Showcase */}
+      <div className="grid lg:grid-cols-12 gap-7 items-start">
+        <ScrollReveal className="lg:col-span-5 portfolio-reveal" style={{ '--panel-accent': '#3b82f6' }}>
+          <article className="neo-card p-5 sm:p-6 border-[#3b82f6] !shadow-[7px_7px_0px_#3b82f6]">
+          <div className="flex items-center gap-4 pb-5 border-b-2 border-zinc-800">
+            <img src="/nilesh.jpeg" alt="Nilesh Verma" className="w-20 h-20 object-cover border-2 border-white shadow-[4px_4px_0px_#a855f7]" />
             <div>
-              <div className="text-xs font-['Fira_Code'] font-bold text-[#10b981] uppercase tracking-wider mb-3 flex items-center gap-2">
-                <i className="fa-solid fa-certificate"></i>
-                <span>VERIFIED CERTIFICATIONS:</span>
-              </div>
-              <div className="grid sm:grid-cols-3 gap-3">
-                {resumeData.certifications.map((cert, idx) => (
-                  <div 
-                    key={idx}
-                    onMouseEnter={() => playCyberBeep(700 + idx * 80, 'sine', 0.03)}
-                    className="bg-[#0a0a0c] border-2 border-zinc-700 p-3 shadow-[3px_3px_0px_#000] hover:border-[#10b981] transition-all"
-                  >
-                    <div className="text-xs font-bold text-white mb-1">{cert.title}</div>
-                    <div className="text-[11px] font-['Fira_Code'] text-gray-400">{cert.issuer}</div>
-                  </div>
-                ))}
-              </div>
+              <h3 className="text-2xl font-black uppercase text-white"><ScrollTypewriter text={resumeData.personal.name} speed={34} /></h3>
+              <ScrollTypewriter as="p" text="AI & Full Stack Developer" speed={18} delay={120} className="font-['Fira_Code'] text-xs font-bold text-[#3b82f6] uppercase mt-1" />
             </div>
-
           </div>
-
-          {/* Right Highlight Cards: SIH & GCP Virtual Internship */}
-          <div className="lg:col-span-5 space-y-6 rv">
-            
-            {/* Google Cloud Internship Card */}
-            <div 
-              onMouseEnter={() => playCyberBeep(750, 'triangle', 0.05)}
-              className="neo-card p-0 border-[#10b981] !shadow-[6px_6px_0px_#10b981]"
-            >
-              <div className="bg-[#10b981] text-black font-black uppercase px-5 py-3 border-b-2 border-black flex justify-between items-center text-base sm:text-lg">
-                <span className="flex items-center gap-2">
-                  <i className="fa-brands fa-google"></i>
-                  <span>GOOGLE CLOUD GENAI INTERNSHIP</span>
-                </span>
-                <span className="text-xs bg-black text-[#10b981] px-2 py-0.5 font-['Fira_Code'] font-bold">2025</span>
-              </div>
-              <div className="bg-[#0f0f13] p-6 space-y-3">
-                <div className="font-['Fira_Code'] font-bold text-xs text-[#10b981] uppercase">
-                  SMARTBRIDGE · REMOTE
-                </div>
-                <div className="text-white font-bold text-base">
-                  Google Cloud Generative AI Virtual Intern
-                </div>
-                <div className="text-xs font-['Fira_Code'] text-gray-400">
-                  Technologies: Python, Vertex AI, BigQuery, Cloud Functions
-                </div>
-                <ul className="text-xs text-gray-300 space-y-1.5 leading-relaxed pt-1">
-                  <li>• Built and deployed generative AI applications using Vertex AI on Google Cloud.</li>
-                  <li>• Completed multiple Google Cloud Skill Boost labs covering prompt engineering and LLM fundamentals.</li>
-                  <li>• Applied cloud deployment workflows to real-world, AI-driven solutions.</li>
-                </ul>
-                <div className="flex items-center justify-between pt-3 border-t border-zinc-800">
-                  <span className="font-['Fira_Code'] text-xs font-bold text-emerald-400">● VERIFIED BADGES</span>
-                  <span className="px-2 py-0.5 bg-[#10b981] text-black font-black text-[11px] uppercase">COMPLETED</span>
-                </div>
-              </div>
-            </div>
-
-            {/* SIH Hackathon Card */}
-            <div 
-              onMouseEnter={() => playCyberBeep(900, 'triangle', 0.05)}
-              className="neo-card p-0 border-[#facc15] !shadow-[6px_6px_0px_#facc15]"
-            >
-              <div className="bg-[#facc15] text-black font-black uppercase px-5 py-3 border-b-2 border-black flex justify-between items-center text-base sm:text-lg">
-                <span className="flex items-center gap-2">
-                  <i className="fa-solid fa-trophy"></i>
-                  <span>SMART INDIA HACKATHON (SIH) 2025</span>
-                </span>
-                <span className="text-xs bg-black text-[#facc15] px-2 py-0.5 font-['Fira_Code'] font-bold">2ND RUNNER-UP</span>
-              </div>
-              <div className="bg-[#0f0f13] p-6 space-y-3">
-                <div className="font-['Fira_Code'] font-bold text-xs text-[#facc15] uppercase">
-                  INTERNAL HACKATHON · TEAM LEAD & ARCHITECT
-                </div>
-                <div className="text-white font-bold text-base">
-                  2nd Runner-Up Award with FasalSathi
-                </div>
-                <p className="text-gray-300 text-xs leading-relaxed">
-                  Competed with FasalSathi — an AI-powered smart agriculture platform enabling crop recommendation, plant disease detection with TensorFlow & OpenCV, and localized real-time farmer advisory.
-                </p>
-                <div className="flex items-center justify-between pt-3 border-t border-zinc-800">
-                  <span className="font-['Fira_Code'] text-xs font-bold text-[#facc15]">★ NATIONAL PIPELINE</span>
-                  <span className="px-2 py-0.5 bg-[#facc15] text-black font-black text-[11px] uppercase">AWARDED</span>
-                </div>
-              </div>
-            </div>
-
+          <ScrollTypewriter as="p" text="I build practical full-stack and AI products that turn complex workflows into reliable, user-focused experiences. My work combines modern JavaScript, Python APIs, cloud services, and thoughtful product engineering." speed={7} delay={180} className="text-gray-200 text-sm leading-relaxed py-5" />
+          <div className="grid grid-cols-2 border-t-2 border-zinc-800">
+            <div className="py-3 pr-3 border-r-2 border-zinc-800"><span className="block text-[10px] text-[#a855f7] font-['Fira_Code'] font-bold uppercase">EDUCATION</span><span className="text-sm font-bold text-white">B.Tech IT</span></div>
+            <div className="py-3 pl-3"><span className="block text-[10px] text-[#a855f7] font-['Fira_Code'] font-bold uppercase">GRADUATION</span><span className="text-sm font-bold text-white">Expected 2028</span></div>
+            <div className="py-3 pr-3 border-r-2 border-t-2 border-zinc-800"><span className="block text-[10px] text-[#10b981] font-['Fira_Code'] font-bold uppercase">LOCATION</span><span className="text-sm font-bold text-white">Bhopal, India</span></div>
+            <div className="py-3 pl-3 border-t-2 border-zinc-800"><span className="block text-[10px] text-[#10b981] font-['Fira_Code'] font-bold uppercase">FOCUS</span><span className="text-sm font-bold text-white">AI · Cloud · Web</span></div>
           </div>
+          </article>
+        </ScrollReveal>
 
+        <div className="lg:col-span-7">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="font-['Fira_Code'] text-xs font-bold text-gray-400 uppercase tracking-widest">CORE EXPERTISE</h3>
+            <span className="text-[#3b82f6] font-['Fira_Code'] text-xs">04 SYSTEMS</span>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-4">
+            {expertise.map((item, index) => (
+              <ScrollReveal key={item.title} className="h-full portfolio-reveal" delay={index * 90} style={{ '--panel-accent': item.accent === 'text-[#3b82f6]' ? '#3b82f6' : item.accent === 'text-[#a855f7]' ? '#a855f7' : item.accent === 'text-[#10b981]' ? '#10b981' : '#facc15' }}>
+              <article className={`h-full neo-card p-4 border-2 ${item.color} ${item.shadow}`}>
+                <div className="flex items-start justify-between gap-3 mb-5">
+                  <span className={`w-10 h-10 flex items-center justify-center border-2 border-black bg-[#0a0a0c] ${item.accent} text-lg`}><i className={`fa-solid ${item.icon}`}></i></span>
+                  <span className="font-['Fira_Code'] text-[10px] text-gray-500">0{index + 1}</span>
+                </div>
+                <h4 className="text-sm font-black text-white uppercase mb-2"><ScrollTypewriter text={item.title} speed={17} delay={index * 90} /></h4>
+                <ScrollTypewriter text={item.stack} speed={12} delay={index * 90 + 100} className={`font-['Fira_Code'] text-xs ${item.accent}`} />
+              </article>
+              </ScrollReveal>
+            ))}
+          </div>
         </div>
-
       </div>
-    </section>
-  );
-};
+
+      <div className="mt-10 border-t-2 border-zinc-800 pt-7">
+        <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
+          <div>
+            <h3 className="text-2xl sm:text-3xl font-black uppercase text-white"><ScrollTypewriter text="CERTIFICATIONS & CREDENTIALS" speed={30} /></h3>
+            <p className="font-['Fira_Code'] text-xs text-gray-500 mt-1">VERIFIED LEARNING RECORD</p>
+          </div>
+          <i className="fa-solid fa-certificate text-[#facc15] text-2xl"></i>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 auto-rows-fr">
+          {credentials.map((certification, index) => (
+            <CertificationCard key={certification.title} certification={certification} index={index} />
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+);
 
 export default About;

@@ -1,32 +1,16 @@
 import { useState } from 'react';
 import { playCyberBeep, playSuccessBeep } from '../utils/audio';
 import { resumeData } from '../data/portfolioData';
+import { projectAnchor } from '../data/technicalData';
+import ScrollReveal from './ScrollReveal';
+import ScrollTypewriter from './ScrollTypewriter';
+import MediSyncShowcase from './MediSyncShowcase';
+import FasalSathiiShowcase from './FasalSathiiShowcase';
+import KisanSetuShowcase from './KisanSetuShowcase';
+import MoreProjectCard from './MoreProjectCard';
 
 const Projects = () => {
-  const [filter, setFilter] = useState('all');
-  const [search, setSearch] = useState('');
   const [selectedProject, setSelectedProject] = useState(null);
-
-  const filters = [
-    { id: 'all', label: `All Projects (${resumeData.projects.length})` },
-    { id: 'ai', label: 'AI & GenAI' },
-    { id: 'fullstack', label: 'Full-Stack Web' },
-    { id: 'mobile', label: 'Mobile & IoT' },
-    { id: 'creative', label: 'Web3 & Games' },
-  ];
-
-  const filtered = resumeData.projects.filter(p => {
-    const matchesFilter = filter === 'all' 
-      || p.cat.includes(filter) 
-      || (filter === 'creative' && (p.cat.includes('blockchain') || p.cat.includes('creative')));
-
-    const matchesSearch = p.title.toLowerCase().includes(search.toLowerCase()) || 
-      p.desc.toLowerCase().includes(search.toLowerCase()) ||
-      p.techStackText.toLowerCase().includes(search.toLowerCase()) ||
-      p.tags.some(t => t.toLowerCase().includes(search.toLowerCase()));
-
-    return matchesFilter && matchesSearch;
-  });
 
   const openModal = (project) => {
     playSuccessBeep();
@@ -39,70 +23,33 @@ const Projects = () => {
   };
 
   return (
-    <section id="projects" className="py-24 relative">
+    <section id="projects" className="py-20 sm:py-24 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="mb-14 rv">
-          <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 bg-[#facc15] text-black font-['Fira_Code'] font-bold text-xs uppercase border-2 border-black shadow-[3px_3px_0px_#000]">
-            <i className="fa-solid fa-code-fork"></i> RESUME PROJECTS & SYSTEM BUILDS
-          </div>
-          <h2 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-white mb-4">
-            FEATURED <span className="text-[#facc15]">PROJECTS ({resumeData.projects.length})</span>
+        <ScrollReveal className="mb-10 sm:mb-12">
+          <h2 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-white">
+            <ScrollTypewriter text="PROJECTS" speed={42} />
           </h2>
-          <p className="text-gray-400 font-['Fira_Code'] text-sm uppercase tracking-wider">
-            // IN-DEPTH ARCHITECTURAL BREAKDOWN, FULL TECH STACK & PRODUCTION WORKFLOWS
-          </p>
-        </div>
+        </ScrollReveal>
 
-        {/* Filter and Search Bar */}
-        <div className="flex flex-col lg:flex-row gap-4 mb-12 rv">
-          <div className="flex flex-wrap gap-2.5">
-            {filters.map(f => (
-              <button 
-                key={f.id} 
-                onClick={() => {
-                  playCyberBeep(750, 'sine', 0.03);
-                  setFilter(f.id);
-                }}
-                className={`px-4 py-2 font-bold uppercase text-xs font-['Fira_Code'] border-2 transition-all active:translate-x-0.5 active:translate-y-0.5 ${
-                  filter === f.id 
-                    ? 'border-[#facc15] bg-[#facc15] text-black shadow-[3px_3px_0px_#000]' 
-                    : 'border-white bg-[#0f0f13] text-gray-300 hover:bg-white hover:text-black shadow-[3px_3px_0px_#fff]'
-                }`}
-              >
-                {f.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex-1 lg:max-w-md ml-auto">
-            <div className="relative">
-              <input 
-                type="text" 
-                placeholder="SEARCH TECH (e.g. FASTAPI, GEMINI, REACT, CANVAS)_" 
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="w-full bg-[#0a0a0c] text-white border-2 border-white font-['Fira_Code'] font-bold text-xs px-4 py-2.5 focus:outline-none focus:border-[#facc15] shadow-[3px_3px_0px_#fff] focus:shadow-[3px_3px_0px_#facc15] transition-all"
-              />
-              {search && (
-                <button 
-                  onClick={() => setSearch('')}
-                  className="absolute right-3 top-2.5 text-gray-400 hover:text-white font-['Fira_Code'] text-xs"
-                >
-                  ✕
-                </button>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 gap-8 rv">
-          {filtered.map(p => (
+        {/* Featured Projects */}
+        <ScrollReveal className="projects-subheading mb-5" style={{ '--panel-accent': '#facc15' }}>
+          <h3><ScrollTypewriter text="FEATURED PROJECTS" speed={34} /></h3>
+        </ScrollReveal>
+        <div className="grid md:grid-cols-2 gap-8">
+          {resumeData.projects.filter((project) => ['MediSync', 'FasalSathi', 'KisanSetu'].includes(project.title)).map((p, projectIndex) => (
+            <ScrollReveal key={p.id} className={`${['MediSync', 'FasalSathi', 'KisanSetu'].includes(p.title) ? 'md:col-span-2 ' : ''}h-full ${['FasalSathi', 'KisanSetu'].includes(p.title) ? '' : 'portfolio-reveal'}`} delay={projectIndex * 110} style={{ '--panel-accent': p.headerBg === 'bg-[#a855f7]' ? '#a855f7' : p.headerBg === 'bg-[#10b981]' ? '#10b981' : p.headerBg === 'bg-[#facc15]' ? '#facc15' : '#3b82f6' }}>
+            {p.title === 'MediSync' ? (
+              <MediSyncShowcase project={p} />
+            ) : p.title === 'FasalSathi' ? (
+              <FasalSathiiShowcase project={p} />
+            ) : p.title === 'KisanSetu' ? (
+              <KisanSetuShowcase project={p} />
+            ) : (
             <div 
-              key={p.id} 
-              className={`neo-card p-0 flex flex-col border-2 ${p.color} ${p.shadow} group hover:-translate-y-1 transition-all duration-200`}
+              id={projectAnchor(p.title).slice(1)}
+              className={`h-full neo-card p-0 flex flex-col border-2 ${p.color} ${p.shadow} group hover:-translate-y-1 transition-all duration-200`}
             >
               {/* Window Header */}
               <div className={`${p.headerBg} ${p.headerText} font-['Fira_Code'] font-bold px-4 py-2.5 border-b-2 border-black flex items-center justify-between text-xs`}>
@@ -123,10 +70,10 @@ const Projects = () => {
                 {/* Title & Description */}
                 <div>
                   <h3 className="text-2xl sm:text-3xl font-black uppercase mb-1 text-white group-hover:text-[#facc15] transition-colors">
-                    {p.title}
+                    <ScrollTypewriter as="span" text={p.title} speed={34} delay={projectIndex * 90} />
                   </h3>
                   <p className="font-['Fira_Code'] text-xs font-bold text-[#facc15] mb-3 uppercase">
-                    {p.sub}
+                    <ScrollTypewriter text={p.sub} speed={20} delay={projectIndex * 90 + 120} />
                   </p>
                   
                   {/* Comprehensive Tech Stack Banner */}
@@ -136,12 +83,12 @@ const Projects = () => {
                       <span>COMPREHENSIVE TECH STACK:</span>
                     </div>
                     <div className="font-['Fira_Code'] text-xs text-gray-200 font-semibold leading-relaxed">
-                      {p.techStackText}
+                      <ScrollTypewriter text={p.techStackText} speed={8} delay={projectIndex * 90 + 180} />
                     </div>
                   </div>
 
                   <p className="text-gray-300 font-normal text-sm leading-relaxed mb-4">
-                    {p.desc}
+                    <ScrollTypewriter text={p.desc} speed={7} delay={projectIndex * 90 + 220} />
                   </p>
                 </div>
 
@@ -156,10 +103,10 @@ const Projects = () => {
                       {p.techDeepDive.map((td, i) => (
                         <div key={i} className="text-xs bg-[#14151f] border-l-2 border-[#3b82f6] p-2.5 text-gray-300">
                           <span className="font-bold text-white font-['Fira_Code'] block mb-0.5">
-                            ▸ {td.label}:
+                            <ScrollTypewriter text={`▸ ${td.label}:`} speed={16} />
                           </span>
                           <span className="text-gray-300 leading-relaxed">
-                            {td.detail}
+                            <ScrollTypewriter text={td.detail} speed={7} delay={80} />
                           </span>
                         </div>
                       ))}
@@ -200,7 +147,24 @@ const Projects = () => {
                 </a>
               </div>
             </div>
+            )}
+            </ScrollReveal>
           ))}
+        </div>
+
+        {/* More Projects */}
+        <div className="more-projects-section">
+          <ScrollReveal className="projects-subheading more-projects-heading" style={{ '--panel-accent': '#a855f7' }}>
+            <h3><ScrollTypewriter text="MORE PROJECTS" speed={34} /></h3>
+            <p>Exploring more ideas through software, intelligent systems and digital experiences.</p>
+          </ScrollReveal>
+          <div className="grid gap-6 md:grid-cols-2">
+            {resumeData.projects.filter((project) => !['MediSync', 'FasalSathi', 'KisanSetu'].includes(project.title)).map((project, index) => (
+              <ScrollReveal key={project.id} className="h-full" delay={index * 120}>
+                <MoreProjectCard project={project} index={index} onOpenModal={openModal} />
+              </ScrollReveal>
+            ))}
+          </div>
         </div>
 
       </div>

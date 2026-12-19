@@ -22,12 +22,14 @@ const ResumeModal = ({ isOpen, onClose }) => {
             <button
               onClick={() => {
                 playSuccessBeep();
+                document.body.classList.add('printing-resume');
+                window.addEventListener('afterprint', () => document.body.classList.remove('printing-resume'), { once: true });
                 window.print();
               }}
               className="px-3 py-1 bg-white hover:bg-black hover:text-white text-black font-['Fira_Code'] font-bold text-xs uppercase border-2 border-black shadow-[2px_2px_0px_#000] transition-colors flex items-center gap-1.5"
             >
               <i className="fa-solid fa-print"></i>
-              <span className="hidden sm:inline">PRINT / SAVE PDF</span>
+              <span className="hidden sm:inline">DOWNLOAD 1-PAGE PDF</span>
             </button>
 
             <button 
@@ -45,7 +47,7 @@ const ResumeModal = ({ isOpen, onClose }) => {
 
         {/* Resume Sheet Container (Clean, Elegant, High-Legibility Document View) */}
         <div className="p-4 sm:p-8 overflow-y-auto font-sans bg-[#0c0d12] text-gray-200">
-          <div className="max-w-3xl mx-auto bg-[#13141c] border-2 border-zinc-700 p-6 sm:p-10 shadow-2xl space-y-6">
+          <div className="resume-print-sheet max-w-3xl mx-auto bg-[#13141c] border-2 border-zinc-700 p-6 sm:p-10 shadow-2xl space-y-6">
             
             {/* Header */}
             <div className="text-center pb-6 border-b-2 border-zinc-700">
@@ -227,7 +229,7 @@ const ResumeModal = ({ isOpen, onClose }) => {
         {/* Modal Bottom Action Bar */}
         <div className="bg-[#101118] border-t-2 border-zinc-800 p-4 flex flex-wrap items-center justify-between gap-4 shrink-0">
           <div className="text-xs font-['Fira_Code'] text-gray-400">
-            Source: Nilesh_Verma_Resume_Official.pdf
+            One-page resume · Ready to print or save as PDF
           </div>
           <div className="flex gap-3">
             <a 
