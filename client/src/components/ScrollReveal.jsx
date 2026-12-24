@@ -1,23 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
+import { observeViewport } from '../utils/viewportObserver';
 
-const ScrollReveal = ({ children, className = '', delay = 0, style = {} }) => {
+const ScrollReveal = ({ children, className = '', delay = 0, style = {}, id }) => {
   const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
+  const [visibility, setVisibility] = useState({ entered: false, inViewport: false });
 
   useEffect(() => {
-    if (!ref.current) return undefined;
-    const node = ref.current;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setVisible(true);
-        observer.disconnect();
-      }
-    }, { threshold: 0.18 });
-    observer.observe(node);
-    return () => observer.disconnect();
+    return observeViewport(ref.current, (inViewport) => {
+      setVisibility((current) => current.entered === (current.entered || inViewport) && current.inViewport === inViewport
+        ? current
+        : { entered: current.entered || inViewport, inViewport });
+    });
   }, []);
 
-  return <div ref={ref} className={`scroll-reveal ${visible ? 'is-visible' : ''} ${className}`} style={{ '--reveal-delay': `${delay}ms`, ...style }}>{children}</div>;
+  return <div ref={ref} id={id} className={`scroll-reveal ${visibility.entered ? 'is-visible' : ''} ${visibility.inViewport ? 'is-in-viewport' : ''} ${className}`} style={{ '--reveal-delay': `${delay}ms`, ...style }}>{children}</div>;
 };
 
 export default ScrollReveal;

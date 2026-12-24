@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { playCyberBeep } from '../utils/audio';
+import { navigateToSection } from '../utils/navigation';
 
 const Navbar = ({ onOpenResume }) => {
   const isSubPage = window.location.pathname.startsWith('/projects/') || window.location.pathname.startsWith('/services/');
@@ -8,32 +9,41 @@ const Navbar = ({ onOpenResume }) => {
   const [activeSection, setActiveSection] = useState(isSubPage ? '' : 'home');
 
   useEffect(() => {
-    const sections = ['home', 'about', 'services', 'stack', 'projects', 'experience', 'contact'];
-    let frameId;
-
+    let frameId = 0;
+    let previousScrolled = null;
     const handleScroll = () => {
-      cancelAnimationFrame(frameId);
+      if (frameId) return;
       frameId = requestAnimationFrame(() => {
-        setScrolled(window.scrollY > 60);
-        if (isSubPage) {
-          setActiveSection('');
-          return;
+        frameId = 0;
+        const nextScrolled = window.scrollY > 60;
+        if (nextScrolled !== previousScrolled) {
+          previousScrolled = nextScrolled;
+          setScrolled(nextScrolled);
         }
-        let current = 'home';
-        sections.forEach((sectionId) => {
-          const element = document.getElementById(sectionId);
-          if (element && window.scrollY >= element.offsetTop - 220) current = sectionId;
-        });
-        setActiveSection(current);
       });
     };
-
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
-      cancelAnimationFrame(frameId);
+      if (frameId) cancelAnimationFrame(frameId);
       window.removeEventListener('scroll', handleScroll);
     };
+  }, [isSubPage]);
+
+  useEffect(() => {
+    if (isSubPage || !('IntersectionObserver' in window)) return undefined;
+    const sectionIds = ['home', 'about', 'services', 'stack', 'projects', 'experience', 'contact'];
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting);
+      if (!visible.length) return;
+      visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      setActiveSection(visible[0].target.id);
+    }, { rootMargin: '-84px 0px -62% 0px', threshold: 0 });
+    sectionIds.forEach((id) => {
+      const element = document.getElementById(id);
+      if (element) observer.observe(element);
+    });
+    return () => observer.disconnect();
   }, [isSubPage]);
 
   const navLinks = [
@@ -41,14 +51,15 @@ const Navbar = ({ onOpenResume }) => {
     { id: 'about', label: 'About', accent: '#a855f7', tint: 'rgba(168, 85, 247, .12)' },
     { id: 'services', label: 'Services', accent: '#06b6d4', tint: 'rgba(6, 182, 212, .12)' },
     { id: 'stack', label: 'Tech Stack', accent: '#10b981', tint: 'rgba(16, 185, 129, .12)' },
-    { id: 'projects', label: 'Projects', accent: '#facc15', tint: 'rgba(250, 204, 21, .12)' },
+    { id: 'projects', label: 'Work', accent: '#facc15', tint: 'rgba(250, 204, 21, .12)' },
     { id: 'experience', label: 'Experience', accent: '#f97316', tint: 'rgba(249, 115, 22, .12)' },
     { id: 'contact', label: 'Contact', accent: '#ec4899', tint: 'rgba(236, 72, 153, .12)' },
   ];
   const sectionHref = (sectionId) => `${isSubPage ? '/' : ''}#${sectionId}`;
 
-  const handleNavClick = (sectionId) => {
+  const handleNavClick = (event, sectionId) => {
     playCyberBeep(700, 'sine', 0.04);
+    navigateToSection(event, sectionId);
     setActiveSection(sectionId);
     setMenuOpen(false);
   };
@@ -61,7 +72,7 @@ const Navbar = ({ onOpenResume }) => {
           {/* Logo */}
           <a 
             href={sectionHref('home')}
-            onClick={() => playCyberBeep(900, 'sine', 0.05)}
+            onClick={(event) => { playCyberBeep(900, 'sine', 0.05); navigateToSection(event, 'home'); }}
             className="flex items-center gap-3 group"
           >
             <div className="w-10 h-10 flex items-center justify-center bg-[#3b82f6] text-black font-black text-lg border-2 border-black shadow-[3px_3px_0px_#000] group-hover:scale-105 transition-transform">
@@ -83,7 +94,7 @@ const Navbar = ({ onOpenResume }) => {
               <a 
                 key={link.id} 
                 href={sectionHref(link.id)}
-                onClick={() => handleNavClick(link.id)}
+                onClick={(event) => handleNavClick(event, link.id)}
                 aria-current={activeSection === link.id ? 'page' : undefined}
                 style={{ '--nav-accent': link.accent, '--nav-tint': link.tint }}
                 className={`nav-link font-['Fira_Code'] font-bold uppercase tracking-wider text-xs px-3 py-1.5 ${activeSection === link.id ? 'nav-link-active' : ''}`}
@@ -130,7 +141,7 @@ const Navbar = ({ onOpenResume }) => {
             <a 
               key={link.id} 
               href={sectionHref(link.id)}
-              onClick={() => handleNavClick(link.id)} 
+              onClick={(event) => handleNavClick(event, link.id)}
               aria-current={activeSection === link.id ? 'page' : undefined}
               style={{ '--nav-accent': link.accent, '--nav-tint': link.tint }}
               className={`nav-link w-full justify-between py-2.5 px-4 font-['Fira_Code'] font-bold uppercase tracking-wider text-xs ${activeSection === link.id ? 'nav-link-active' : ''}`}

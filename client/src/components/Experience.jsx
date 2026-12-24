@@ -6,9 +6,23 @@ const experienceAccentHex = {
   'text-[#3b82f6]': '#3b82f6',
   'text-[#a855f7]': '#a855f7',
   'text-[#10b981]': '#10b981',
+  'text-[#ff9900]': '#ff9900',
 };
 
 const journey = [
+  {
+    year: 'CURRENT',
+    icon: 'fa-bullhorn',
+    label: 'PUBLIC RELATIONS & LEADERSHIP',
+    title: 'PUBLIC RELATIONS HEAD (PR HEAD)',
+    organization: 'DEVLINKHUB · DEVELOPER COMMUNITY',
+    color: 'border-[#3b82f6]',
+    accent: 'text-[#3b82f6]',
+    shadow: '#3b82f6',
+    detail: 'Leading public relations, strategic partnerships, sponsorship outreach and brand communication at DevLinkHub, connecting technology organizations and developer communities to support hackathons, workshops and collaborative initiatives.',
+    skills: ['Public Relations', 'Strategic Partnerships', 'Sponsorship Outreach', 'Brand Communication', 'Corporate Outreach', 'Event Promotion'],
+    website: 'https://devlinkhub.in',
+  },
   {
     year: 'UNDATED',
     icon: 'fa-code',
@@ -26,6 +40,18 @@ const journey = [
     year: '2025', icon: 'fa-cloud', label: 'INDUSTRY INTERNSHIP', title: 'Google Cloud Generative AI Virtual Internship', organization: 'SmartBridge · Supported by Google Cloud · Remote', color: 'border-[#3b82f6]', accent: 'text-[#3b82f6]',
     detail: 'Built and deployed generative AI applications with Vertex AI and completed Skill Boost labs in prompt engineering and LLM fundamentals.',
     skills: ['Python', 'Vertex AI', 'BigQuery', 'Cloud Functions'],
+  },
+  {
+    year: 'MAY 2025',
+    icon: 'fa-cloud',
+    label: 'CLOUD EDUCATION & TRAINING',
+    title: 'AWS ACADEMY CLOUD FOUNDATIONS',
+    organization: 'AMAZON WEB SERVICES (AWS) · AWS ACADEMY',
+    color: 'border-[#ff9900]',
+    accent: 'text-[#ff9900]',
+    shadow: '#ff9900',
+    detail: 'Completed the AWS Academy Cloud Foundations course, gaining foundational knowledge of cloud computing, AWS core services, cloud architecture, security, networking, storage and cloud pricing concepts.',
+    skills: ['AWS Cloud', 'Cloud Computing', 'Cloud Security', 'Cloud Architecture', 'AWS Core Services'],
   },
   {
     year: '2024–2028', icon: 'fa-graduation-cap', label: 'UNDERGRADUATE DEGREE', title: 'B.Tech in Information Technology', organization: 'Bansal Institute of Science & Technology · Bhopal', color: 'border-[#a855f7]', accent: 'text-[#a855f7]',
@@ -49,7 +75,7 @@ const Experience = () => (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <ScrollReveal className="mb-10">
         <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 bg-[#10b981] text-black font-['Fira_Code'] font-bold text-xs uppercase border-2 border-black shadow-[3px_3px_0px_#000]"><i className="fa-solid fa-timeline"></i> PROFESSIONAL JOURNEY</div>
-        <h2 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-white mb-3"><ScrollTypewriter text="EXPERIENCE & EDUCATION" speed={38} /></h2>
+        <h2 className="tools-skills-title experience-section-title mb-3"><ScrollTypewriter text="EXPERIENCE & EDUCATION" speed={42} /><span className="tools-skills-title-dot" aria-hidden="true">.</span></h2>
         <ScrollTypewriter as="p" text="A concise record of verified work, learning, and technical milestones." speed={12} className="text-gray-400 font-['Fira_Code'] text-sm uppercase tracking-wider" />
       </ScrollReveal>
 
@@ -62,7 +88,7 @@ const Experience = () => (
             </div>
             <div className="flex flex-col md:flex-row md:items-start gap-4">
               <div className="md:w-28 shrink-0"><span className={`font-['Fira_Code'] text-xs font-bold ${item.accent}`}>{item.year}</span><span className="block font-['Fira_Code'] text-[10px] text-gray-500 uppercase mt-1">{item.label}</span></div>
-              <div className="flex-1"><h3 className="text-lg sm:text-xl font-black uppercase text-white"><ScrollTypewriter text={item.title} speed={28} delay={index * 90} /></h3><p className={`font-['Fira_Code'] text-xs font-bold uppercase mt-1 ${item.accent}`}><ScrollTypewriter text={item.organization} speed={16} delay={index * 90 + 100} /></p><ScrollTypewriter as="p" text={item.detail} speed={7} delay={index * 90 + 160} className="text-sm text-gray-300 leading-relaxed mt-3" /><div className="flex flex-wrap gap-1.5 mt-3">{item.skills.map(skill => <span key={skill} className="font-['Fira_Code'] text-[10px] text-gray-300 border border-zinc-700 px-2 py-1">{skill}</span>)}</div></div>
+              <div className="flex-1"><h3 className="text-lg sm:text-xl font-black uppercase text-white"><ScrollTypewriter text={item.title} speed={28} delay={index * 90} /></h3><p className={`font-['Fira_Code'] text-xs font-bold uppercase mt-1 ${item.accent}`}>{item.website ? <a href={item.website} target="_blank" rel="noreferrer" className="experience-organization-link" aria-label={`${item.organization}, opens in a new tab`}><ScrollTypewriter text={item.organization} speed={16} delay={index * 90 + 100} /><i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" /></a> : <ScrollTypewriter text={item.organization} speed={16} delay={index * 90 + 100} />}</p><ScrollTypewriter as="p" text={item.detail} speed={7} delay={index * 90 + 160} className="text-sm text-gray-300 leading-relaxed mt-3" /><div className="flex flex-wrap gap-1.5 mt-3">{item.skills.map(skill => <span key={skill} className="font-['Fira_Code'] text-[10px] text-gray-300 border border-zinc-700 px-2 py-1">{skill}</span>)}</div></div>
             </div>
           </article>
           </ScrollReveal>

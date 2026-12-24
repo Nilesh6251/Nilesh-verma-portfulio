@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import ScrollReveal from './ScrollReveal';
 import ScrollTypewriter from './ScrollTypewriter';
+import { observeViewport } from '../utils/viewportObserver';
 import { toolsSkillsCategories } from '../data/toolsSkillsData';
 
 const SkillCategory = ({ category, index }) => {
@@ -12,12 +13,10 @@ const SkillCategory = ({ category, index }) => {
 
   useEffect(() => {
     if (!categoryRef.current) return undefined;
-    const observer = new IntersectionObserver(([entry]) => {
-      setIsVisible(entry.isIntersecting);
-      if (entry.isIntersecting) setHighlightedIndex((current) => current < 0 ? 0 : current);
-    }, { threshold: 0.2 });
-    observer.observe(categoryRef.current);
-    return () => observer.disconnect();
+    return observeViewport(categoryRef.current, (visible) => {
+      setIsVisible(visible);
+      if (visible) setHighlightedIndex((current) => current < 0 ? 0 : current);
+    });
   }, []);
 
   useEffect(() => {

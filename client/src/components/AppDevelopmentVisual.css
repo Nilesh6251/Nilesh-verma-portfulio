@@ -1,0 +1,54 @@
+.mobileLab{
+  position:relative;min-width:0;min-height:clamp(340px,38vw,430px);
+  margin:6px;border:2px solid #a855f7;box-shadow:7px 7px #a855f7;
+  background-color:#09090b;background-image:linear-gradient(#a855f718 1px,transparent 1px),linear-gradient(90deg,#a855f718 1px,transparent 1px);background-size:24px 24px;
+  color:#f8fafc;overflow:hidden;container-type:inline-size
+}
+.mobileLab:after{content:'';position:absolute;width:12%;height:2px;background:#eedcff;offset-path:inset(1px);animation:labRun 6s linear infinite;pointer-events:none}
+.labSpace{position:absolute;inset:0 0 14%;container-type:size;display:grid;grid-template-columns:100%;place-items:center}
+.labRig{position:relative;width:min(100cqw,135cqh);aspect-ratio:100/68;font:700 min(1cqw,1.35cqh)/1.2 Arial,sans-serif;transform-style:preserve-3d;transform:perspective(170em) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg));transition:transform .32s ease-out}
+.labRig .bus{position:absolute;inset:0;width:100%;stroke-width:.3}
+.mobileLab .bus path:last-child{animation:labSignal 4s linear infinite}
+.mobileLab .handset{position:absolute;width:28%;height:84%;top:8%;left:19%;transform-style:preserve-3d;transform:translateZ(2em) rotateY(23deg) rotateX(-8deg) rotateZ(-8deg);animation:labFloat 6s ease-in-out infinite alternate}
+.mobileLab .player{left:52%;top:10%;transform:translateZ(6em) rotateY(-22deg) rotateX(-7deg) rotateZ(8deg);animation-delay:-4s}
+.mobileLab .chassis{position:absolute;inset:0;transform-style:preserve-3d;animation:labEnter .9s cubic-bezier(.16,1,.3,1) backwards}
+.player .chassis{animation-delay:.18s}
+.mobileLab .chassis>i,.chassis>.display{position:absolute;inset:0;border-radius:4.7em;background:linear-gradient(155deg,#ebe5ff,#322c52 16%,#beadff 31%,#302c49 45%,#171627 70%,#b4a2f7 90%,#383457)}
+.mobileLab .chassis>i:last-of-type{box-shadow:0 3em 4em #000b}
+.mobileLab .chassis>.display{inset:.3em;overflow:hidden;border:1em solid #06060d;background:radial-gradient(ellipse at top right,#392361,transparent 57%),#0e1021;padding:1em 1.65em;transform:translateZ(.1em)}
+.mobileLab .chassis>.display:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#fff1,transparent 60%);pointer-events:none;animation:labGloss 8s infinite}
+.mobileLab .display .status{display:flex;justify-content:space-between;font-size:1.55em;margin-bottom:2.2em}
+.mobileLab .status b{width:5em;background:#04040a;border-radius:2em}
+.mobileLab .display small{display:block;color:#c4b5fd;font:700 1.65em/1.4 monospace;letter-spacing:.05em}
+.mobileLab .display strong{display:block;font:800 3.5em/1.3 Arial,sans-serif}
+.mobileLab .spark{display:flex;align-items:end;gap:.65em;height:10em;margin:1.6em 0;background:#ffffff09;padding:1em;border-radius:1.2em}
+.mobileLab .spark b{flex:1;background:linear-gradient(#d8b4fe,#6366f1);transform-origin:bottom;animation:labBars 2s ease-in-out infinite alternate}
+.labRow{display:flex;align-items:center;gap:.55em;font-size:2em;height:2.34em;border-radius:.5em;padding-left:.38em;animation:labMenu 7s infinite}
+.labRow svg{width:1.18em;fill:none;stroke:#c084fc;stroke-width:2}
+.mobileLab .homeBar{position:absolute;bottom:1em;left:33%;width:34%;height:.55em;border-radius:1em;background:#fff}
+.mobileLab .track{text-align:center}
+.mobileLab .track svg{width:100%;margin:1.3em auto;animation:labSpin 14s linear infinite}
+.mobileLab .scrub{background:#403754;height:.6em;margin:2em auto;width:90%}
+.mobileLab .scrub b{display:block;background:#c084fc;height:100%;transform-origin:left;animation:labProgress 14s linear infinite}
+.mobileLab .track button{display:block;margin:auto;width:2.55em;aspect-ratio:1;border-radius:50%;font:bold 2.7em Arial;background:linear-gradient(145deg,#c084fc,#6366f1);color:white;box-shadow:0 .17em #413095}
+.mobileLab .track button:focus-visible{outline:2px solid white}
+.mobileLab .track.stopped *{animation-play-state:paused!important}
+.labTile{position:absolute;width:12%;aspect-ratio:1;display:grid;place-items:center;font-size:2.25em;border:1px solid #a78bfa;border-radius:24%;background:linear-gradient(145deg,#393452,#111223 75%);box-shadow:.22em .3em #503883,0 .8em 1em #0009;animation:labTilt 4s ease-in-out infinite alternate}
+
+.labTile:nth-last-child(6){color:#61dafb;font-size:7em;line-height:1}
+.labLabel{position:absolute;bottom:4%;left:5%;font:900 clamp(10px,3cqw,15px) monospace}
+.labLabel b{font-size:1.8em;color:#c084fc}
+@keyframes labRun{to{offset-distance:100%}}
+@keyframes labSignal{to{stroke-dashoffset:-41}}
+@keyframes labFloat{to{translate:0 -1.6em;rotate:y 5deg}}
+@keyframes labEnter{from{opacity:0;transform:translate3d(0,6em,-30em) rotateX(25deg)}}
+@keyframes labGloss{0%,25%{transform:translateX(-110%)}70%,100%{transform:translateX(110%)}}
+@keyframes labBars{to{transform:scaleY(.55)}}
+@keyframes labMenu{5%,16%{background:#a855f746;transform:translateX(.18em)}22%,100%{background:transparent}}
+@keyframes labSpin{to{transform:rotate(360deg)}}
+@keyframes labProgress{from{transform:scaleX(0)}}
+@keyframes labTilt{from{transform:translateZ(.8em) rotateY(-18deg) rotate(-6deg)}to{transform:translateZ(1.8em) rotateY(14deg) rotate(4deg)}}
+.mobileLab:not(.visibleStage) *,.mobileLab:not(.visibleStage):after,.mobileLab:not(.visibleStage) .display:after{animation-play-state:paused!important}
+@media(max-width:639px){.mobileLab{min-height:clamp(235px,68vw,340px)}}
+@media(prefers-reduced-motion:reduce){.mobileLab *,.mobileLab:after,.mobileLab .display:after{animation:none!important}.track button{visibility:hidden}}
+

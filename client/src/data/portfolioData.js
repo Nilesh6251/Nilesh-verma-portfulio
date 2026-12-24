@@ -59,7 +59,7 @@ export const resumeData = {
   certifications: [
     {
       title: 'Gen AI Academy Completion Certificate',
-      issuer: 'Hack2Skill',
+      issuer: 'Google',
       date: '2025',
       icon: 'fa-brain',
       subtitle: 'Generative AI learning credential',
@@ -185,10 +185,10 @@ export const resumeData = {
       ],
       tags: ['ESP32', 'MPU6050', 'MQ-3', 'IR Sensor', 'BLE', 'React Native', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs', 'Embedded C/C++', 'GPS Integration'],
       github: 'https://github.com/Nilesh6251/safe-ride-guardian.git',
-      color: 'border-[#3b82f6]',
-      headerBg: 'bg-[#3b82f6]',
+      color: 'border-[#f97316]',
+      headerBg: 'bg-[#f97316]',
       headerText: 'text-black',
-      shadow: '!shadow-[6px_6px_0px_#3b82f6]'
+      shadow: '!shadow-[6px_6px_0px_#c2410c]'
     },
     {
       id: 10,

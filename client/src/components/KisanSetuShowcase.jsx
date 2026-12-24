@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { playCyberBeep } from '../utils/audio';
 import ScrollTypewriter from './ScrollTypewriter';
+import ProjectActionButtons from './ProjectActionButtons';
 
 const workflowNodes = [
   { short: '01', label: 'FARMER', sublabel: 'REGISTRATION', type: 'profile', x: 104, y: 72, path: 'M 278 153 L 146 99' },
@@ -142,7 +143,10 @@ const KisanSetuShowcase = ({ project }) => (
             <div className="mt-3 flex flex-wrap gap-2">{project.tags.map((skill, index) => <span key={skill} className="kisan-stack-tag" style={{ '--tag-delay': `${index * 65}ms` }}>{skill}</span>)}</div>
           </div>
           <div className="mt-5 border-l-4 border-[#facc15] bg-[#14151f] px-3 py-2"><span className="font-['Fira_Code'] text-[10px] font-bold uppercase text-gray-500">PROJECT FOCUS</span><strong className="mt-1 block text-sm uppercase text-white">DIGITAL PROCUREMENT, SMART SLOT BOOKING &amp; QUEUE MANAGEMENT.</strong></div>
-          <div className="mt-6 flex flex-wrap gap-3"><a href="/projects/kisansetu" onClick={() => { playCyberBeep(850, 'sine', 0.04); window.scrollTo(0, 0); }} className="kisan-case-study neo-btn bg-[#facc15] px-4 py-3 text-xs font-black">EXPLORE CASE STUDY <span aria-hidden="true">↗</span></a><a href={project.github} target="_blank" rel="noreferrer" onClick={() => playCyberBeep(900, 'sine', 0.03)} className="kisan-github neo-btn-outline px-4 py-3 text-xs font-black">GITHUB REPOSITORY <i className="fa-brands fa-github"></i></a></div>
+          <ProjectActionButtons className="mt-6" accent="#facc15" actions={[
+            { kind: 'case-study', label: 'EXPLORE CASE STUDY', href: '/projects/kisansetu', onClick: () => { playCyberBeep(850, 'sine', 0.04); window.scrollTo(0, 0); } },
+            project.github && { kind: 'github', label: 'GITHUB REPOSITORY', href: project.github, external: true, onClick: () => playCyberBeep(900, 'sine', 0.03) },
+          ]} />
         </div>
         <KisanSetuVisualization />
       </div>

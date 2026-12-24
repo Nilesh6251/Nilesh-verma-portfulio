@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { playCyberBeep } from '../utils/audio';
 import { resumeData } from '../data/portfolioData';
 import ScrollReveal from './ScrollReveal';
 import ScrollTypewriter from './ScrollTypewriter';
+import { navigateToSection } from '../utils/navigation';
+import nileshProfileImage from '../assets/nilesh-profile-enhanced.webp';
 
 const rotatingRoles = [
   'AI & Full Stack Developer',
@@ -14,14 +16,17 @@ const rotatingRoles = [
 ];
 
 const Hero = () => {
-  const [typedRole, setTypedRole] = useState(() => {
-    if (typeof window === 'undefined') return rotatingRoles[0];
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? rotatingRoles[0] : '';
-  });
+  const roleTextRef = useRef(null);
+  const [roleCursorActive, setRoleCursorActive] = useState(false);
 
   useEffect(() => {
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (motionQuery.matches) return undefined;
+    const roleElement = roleTextRef.current;
+    if (!roleElement) return undefined;
+    if (motionQuery.matches) {
+      roleElement.textContent = rotatingRoles[0];
+      return undefined;
+    }
 
     let titleIndex = 0;
     let characterIndex = 0;
@@ -34,11 +39,14 @@ const Hero = () => {
       const title = rotatingRoles[titleIndex];
 
       if (!deleting) {
+        setRoleCursorActive(true);
         characterIndex += 1;
-        setTypedRole(title.slice(0, characterIndex));
+        roleElement.textContent = title.slice(0, characterIndex);
         if (characterIndex === title.length) {
+          setRoleCursorActive(false);
           timerId = window.setTimeout(() => {
             deleting = true;
+            setRoleCursorActive(true);
             step();
           }, 2200);
         } else {
@@ -48,8 +56,9 @@ const Hero = () => {
       }
 
       characterIndex -= 1;
-      setTypedRole(title.slice(0, characterIndex));
+      roleElement.textContent = title.slice(0, characterIndex);
       if (characterIndex === 0) {
+        setRoleCursorActive(false);
         titleIndex = (titleIndex + 1) % rotatingRoles.length;
         deleting = false;
         timerId = window.setTimeout(step, 350);
@@ -90,9 +99,8 @@ const Hero = () => {
       onPointerLeave={resetPointer}
     >
       <div className="hero-background-grid" aria-hidden="true" />
-      <div className="hero-pointer-crosshair" aria-hidden="true"><span>+</span></div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="hero-layout grid gap-12 lg:gap-8 items-center">
+        <div className="hero-layout grid gap-12 lg:gap-8 items-start">
           
           {/* Left Column: Headlines & Bio */}
           <ScrollReveal className="hero-copy" style={{ '--panel-accent': '#3b82f6' }}>
@@ -114,7 +122,7 @@ const Hero = () => {
             {/* Stable typewriter title */}
             <div className="hero-role h-14 sm:h-16 flex items-center mb-6 overflow-visible" aria-label="Rotating professional title">
               <span className="hero-role-text text-2xl sm:text-4xl font-extrabold text-[#3b82f6] text-outline font-['Space_Grotesk'] tracking-wide" aria-hidden="true">
-                {typedRole || '\u00a0'}<span className="hero-role-cursor" aria-hidden="true" />
+                <span ref={roleTextRef} aria-hidden="true">{'\u00a0'}</span>{roleCursorActive && <span className="hero-role-cursor" aria-hidden="true" />}
               </span>
               <span className="sr-only">AI & Full Stack Developer, AI & ML Developer, Web Developer, Mobile App Developer, PR head @devlinkhub, Tech Community Organizer</span>
             </div>
@@ -126,15 +134,15 @@ const Hero = () => {
             <div className="hero-actions flex flex-wrap gap-4 mb-10">
               <a 
                 href="#projects" 
-                onClick={() => playCyberBeep(700, 'sine')}
+                onClick={(event) => { playCyberBeep(700, 'sine'); navigateToSection(event, 'projects'); }}
                 className="hero-action neo-btn px-7 py-4 text-sm font-black"
               >
-                EXPLORE PROJECTS <i className="fa-solid fa-arrow-down ml-1"></i>
+                EXPLORE WORK <i className="fa-solid fa-arrow-down ml-1"></i>
               </a>
 
               <a 
                 href="#contact" 
-                onClick={() => playCyberBeep(850, 'sine')}
+                onClick={(event) => { playCyberBeep(850, 'sine'); navigateToSection(event, 'contact'); }}
                 className="hero-action neo-btn-outline px-7 py-4 text-sm font-black border-[#10b981] text-[#10b981] !shadow-[4px_4px_0px_#10b981] hover:!bg-[#10b981] hover:!text-black"
               >
                 GET IN TOUCH <i className="fa-regular fa-paper-plane ml-1"></i>
@@ -145,7 +153,7 @@ const Hero = () => {
                 target="_blank" 
                 rel="noreferrer" 
                 onClick={() => playCyberBeep(1000, 'sine')}
-                className="hero-action neo-btn-outline px-5 py-4 text-sm font-bold border-white text-white !shadow-[4px_4px_0px_#fff] hover:!bg-white hover:!text-black"
+                className="hero-action hero-social-link hero-social-link-linkedin neo-btn-outline px-5 py-4 text-sm font-bold border-white text-white !shadow-[4px_4px_0px_#fff]"
                 aria-label="LinkedIn"
               >
                 <i className="fa-brands fa-linkedin text-lg"></i>
@@ -156,7 +164,7 @@ const Hero = () => {
                 target="_blank" 
                 rel="noreferrer" 
                 onClick={() => playCyberBeep(1100, 'sine')}
-                className="hero-action neo-btn-outline px-5 py-4 text-sm font-bold border-white text-white !shadow-[4px_4px_0px_#fff] hover:!bg-white hover:!text-black"
+                className="hero-action hero-social-link hero-social-link-github neo-btn-outline px-5 py-4 text-sm font-bold border-white text-white !shadow-[4px_4px_0px_#fff]"
                 aria-label="GitHub"
               >
                 <i className="fa-brands fa-github text-lg"></i>
@@ -166,28 +174,22 @@ const Hero = () => {
           </ScrollReveal>
 
           {/* Right Column: Photo Card */}
-          <ScrollReveal className="hero-visual-column flex flex-col items-center justify-center" delay={140} style={{ '--panel-accent': '#3b82f6' }}>
+          <ScrollReveal className="hero-visual-column flex flex-col items-center justify-start" delay={140} style={{ '--panel-accent': '#3b82f6' }}>
             
             {/* Nilesh Profile Photo with Neo-Brutalist Frame */}
             <div className="hero-photo-shell relative group w-full max-w-[360px]">
-              {/* Corner crosshairs */}
-              <div className="hero-photo-crosshair absolute -top-3 -left-3 text-[#3b82f6] font-mono font-bold text-lg select-none z-10" aria-hidden="true">+</div>
-              <div className="hero-photo-crosshair absolute -top-3 -right-3 text-[#3b82f6] font-mono font-bold text-lg select-none z-10" aria-hidden="true">+</div>
-              <div className="hero-photo-crosshair absolute -bottom-3 -left-3 text-[#3b82f6] font-mono font-bold text-lg select-none z-10" aria-hidden="true">+</div>
-              <div className="hero-photo-crosshair absolute -bottom-3 -right-3 text-[#3b82f6] font-mono font-bold text-lg select-none z-10" aria-hidden="true">+</div>
-
-              {/* Photo Box */}
-              <div className="hero-photo-frame p-2">
-                <span className="hero-frame-runner" aria-hidden="true" />
-                <div className="hero-photo-surface relative border-2 border-black overflow-hidden bg-[#0f0f13]">
+              <div className="hero-photo-frame">
+                <div className="hero-photo-surface relative">
                   <img 
-                    src="/nilesh.jpeg" 
+                    src={nileshProfileImage}
                     alt="Nilesh Verma" 
-                    className="hero-profile-image w-full h-auto object-cover contrast-110"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="hero-profile-image w-full h-auto object-cover"
                     onError={(e) => { 
                       if (!e.target.dataset.tried) {
                         e.target.dataset.tried = 'true';
-                        e.target.src = '/nilesh.jpg';
+                        e.target.src = '/niles.jpeg';
                       }
                     }} 
                   />

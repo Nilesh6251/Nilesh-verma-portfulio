@@ -1,4 +1,9 @@
+import { useEffect, useRef, useState } from 'react';
+import { observeViewport } from '../utils/viewportObserver';
+
 const Marquee = () => {
+  const marqueeRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
   const items = [
     'NEXT.JS (APP ROUTER)',
     'NODE.JS & EXPRESS',
@@ -14,8 +19,10 @@ const Marquee = () => {
     'WEBSOCKETS',
   ];
 
+  useEffect(() => observeViewport(marqueeRef.current, setIsVisible), []);
+
   return (
-    <div className="relative py-8 overflow-hidden bg-[#0a0a0c] select-none my-6">
+    <div ref={marqueeRef} className={`marquee-shell relative py-8 overflow-hidden bg-[#0a0a0c] select-none my-6 ${isVisible ? 'marquee-visible' : ''}`}>
       {/* Top Banner - Electric Yellow */}
       <div className="bg-[#facc15] text-black border-y-2 border-black py-3 transform -rotate-1 shadow-[0_4px_0_#000] overflow-hidden">
         <div className="animate-marquee whitespace-nowrap flex items-center font-black text-sm tracking-wider uppercase">

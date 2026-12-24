@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import ScrollReveal from './ScrollReveal';
 import ScrollTypewriter from './ScrollTypewriter';
+import ScrollProgressIndicator from './ScrollProgressIndicator';
 import { MediSyncVisualization } from './MediSyncShowcase';
 import { navigateToContact } from '../utils/navigation';
 
@@ -157,7 +158,6 @@ const MediArchitecture = () => {
 
 const MediSyncCaseStudy = () => {
   const [activeSection, setActiveSection] = useState(studySections[0].id);
-  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -167,17 +167,7 @@ const MediSyncCaseStudy = () => {
       if (visible[0]) setActiveSection(visible[0].target.id);
     }, { rootMargin: '-22% 0px -62% 0px', threshold: [0, .2] });
     sectionElements.forEach((element) => observer.observe(element));
-    let frameId;
-    const updateProgress = () => {
-      cancelAnimationFrame(frameId);
-      frameId = requestAnimationFrame(() => {
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        setProgress(maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0);
-      });
-    };
-    updateProgress();
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    return () => { observer.disconnect(); cancelAnimationFrame(frameId); window.removeEventListener('scroll', updateProgress); };
+    return () => { observer.disconnect(); };
   }, []);
 
   return (
@@ -192,7 +182,7 @@ const MediSyncCaseStudy = () => {
       </section>
 
       <div className="mx-auto mt-14 grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:px-8">
-        <aside className="fasal-page-nav h-max border-2 border-zinc-800 bg-[#0f0f13] p-3 shadow-[6px_6px_0px_#000] lg:sticky lg:top-24"><div className="flex items-center justify-between gap-3 border-b-2 border-zinc-800 pb-3"><span className="font-['Fira_Code'] text-[10px] font-bold uppercase tracking-widest text-[#a855f7]">ON THIS PAGE</span><span className="font-['Fira_Code'] text-[10px] text-gray-500">{Math.round(progress)}%</span></div><div className="fasal-progress-track medi-progress-track mt-3"><span style={{ width: `${progress}%` }}></span></div><nav className="mt-3 grid gap-1.5" aria-label="MediSync case study sections">{studySections.map((section) => <a key={section.id} href={`#${section.id}`} className={`fasal-page-nav-link ${activeSection === section.id ? 'is-active' : ''}`} style={{ '--section-accent': section.accent }}><span>{section.number}</span><strong>{section.title}</strong></a>)}</nav><a href="/#projects" className="mt-4 flex items-center justify-center border-2 border-[#facc15] px-3 py-2 font-['Fira_Code'] text-[10px] font-bold uppercase text-[#facc15] shadow-[3px_3px_0px_#facc15] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5">← BACK TO ALL PROJECTS</a></aside>
+        <aside className="fasal-page-nav h-max border-2 border-zinc-800 bg-[#0f0f13] p-3 shadow-[6px_6px_0px_#000] lg:sticky lg:top-24"><ScrollProgressIndicator labelClassName="text-[#a855f7]" trackClassName="medi-progress-track" /><nav className="mt-3 grid gap-1.5" aria-label="MediSync case study sections">{studySections.map((section) => <a key={section.id} href={`#${section.id}`} className={`fasal-page-nav-link ${activeSection === section.id ? 'is-active' : ''}`} style={{ '--section-accent': section.accent }}><span>{section.number}</span><strong>{section.title}</strong></a>)}</nav><a href="/#projects" className="mt-4 flex items-center justify-center border-2 border-[#facc15] px-3 py-2 font-['Fira_Code'] text-[10px] font-bold uppercase text-[#facc15] shadow-[3px_3px_0px_#facc15] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5">← BACK TO ALL PROJECTS</a></aside>
 
         <div className="grid gap-6">{studySections.map((section, index) => <ScrollReveal key={section.id} className="portfolio-reveal" delay={index * 65} style={{ '--panel-accent': section.accent }}><article id={section.id} className="fasal-study-section medi-study-section scroll-mt-28 border-2 border-zinc-800 bg-[#0f0f13] p-5 shadow-[6px_6px_0px_#000] sm:p-7" style={{ '--section-accent': section.accent }}><div className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-zinc-800 pb-4"><div><span className="font-['Fira_Code'] text-[10px] font-bold uppercase tracking-[0.18em]" style={{ color: section.accent }}>{section.eyebrow}</span><h2 className="mt-2 text-2xl font-black uppercase text-white sm:text-3xl"><ScrollTypewriter text={section.title} speed={28} /></h2></div><span className="fasal-section-index" style={{ color: section.accent }}>{section.number}</span></div><ScrollTypewriter as="p" text={section.content} speed={6} delay={100} className="mt-5 text-sm leading-relaxed text-gray-300 sm:text-base" />{section.flow && <MediFlowDiagram items={section.flow} />}{section.id === 'prescription-ocr' && <PrescriptionScanner />}{section.id === 'medication-adherence' && <MedicationTimeline />}{section.id === 'patient-dashboard' && <DashboardMockup role="patient" />}{section.id === 'doctor-dashboard' && <DashboardMockup role="doctor" />}{section.id === 'ai-nurse' && <AiNurseChat />}{section.id === 'emergency-assistance' && <EmergencyDemo />}{section.id === 'system-architecture' && <MediArchitecture />}<div className="mt-5 grid gap-2 sm:grid-cols-3">{section.details.map((detail) => <div key={detail} className="border-l-4 bg-[#14151f] px-3 py-2 text-xs leading-relaxed text-gray-300" style={{ borderColor: section.accent }}>{detail}</div>)}</div></article></ScrollReveal>)}</div>
       </div>

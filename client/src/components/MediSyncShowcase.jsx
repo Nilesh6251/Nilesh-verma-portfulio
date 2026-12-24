@@ -1,5 +1,6 @@
 import { playCyberBeep } from '../utils/audio';
 import ScrollTypewriter from './ScrollTypewriter';
+import ProjectActionButtons from './ProjectActionButtons';
 
 const ecgPath = 'M 106 176 H 222 L 242 176 L 258 132 L 278 224 L 300 176 H 320 L 338 150 L 356 208 L 374 176 H 534';
 
@@ -134,14 +135,10 @@ const MediSyncShowcase = ({ project }) => (
           <strong className="mt-1 block text-sm uppercase text-white">AI-powered healthcare, medication adherence &amp; connected care.</strong>
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a href="/projects/medisync" onClick={() => { playCyberBeep(850, 'sine', 0.04); window.scrollTo(0, 0); }} className="medisync-case-study neo-btn bg-[#a855f7] px-4 py-3 text-xs font-black">
-            EXPLORE CASE STUDY <span aria-hidden="true">↗</span>
-          </a>
-          <a href={project.github} target="_blank" rel="noreferrer" onClick={() => playCyberBeep(900, 'sine', 0.03)} className="medisync-github neo-btn-outline px-4 py-3 text-xs font-black">
-            GITHUB <i className="fa-brands fa-github"></i>
-          </a>
-        </div>
+        <ProjectActionButtons className="mt-6" accent="#a855f7" actions={[
+          { kind: 'case-study', label: 'EXPLORE CASE STUDY', href: '/projects/medisync', onClick: () => { playCyberBeep(850, 'sine', 0.04); window.scrollTo(0, 0); } },
+          project.github && { kind: 'github', label: 'GITHUB REPOSITORY', href: project.github, external: true, onClick: () => playCyberBeep(900, 'sine', 0.03) },
+        ]} />
       </div>
       <MediSyncVisualization />
     </div>

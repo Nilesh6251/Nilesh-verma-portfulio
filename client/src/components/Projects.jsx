@@ -8,6 +8,9 @@ import MediSyncShowcase from './MediSyncShowcase';
 import FasalSathiiShowcase from './FasalSathiiShowcase';
 import KisanSetuShowcase from './KisanSetuShowcase';
 import MoreProjectCard from './MoreProjectCard';
+import ProjectActionButtons from './ProjectActionButtons';
+
+const getProjectAccent = (project) => project?.headerBg?.match(/#[\da-f]{6}/i)?.[0] || '#3b82f6';
 
 const Projects = () => {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -28,14 +31,14 @@ const Projects = () => {
         
         {/* Section Header */}
         <ScrollReveal className="mb-10 sm:mb-12">
-          <h2 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-white">
-            <ScrollTypewriter text="PROJECTS" speed={42} />
+          <h2 className="tools-skills-title">
+            <ScrollTypewriter text="WORK" speed={42} /><span className="tools-skills-title-dot" aria-hidden="true">.</span>
           </h2>
         </ScrollReveal>
 
         {/* Featured Projects */}
         <ScrollReveal className="projects-subheading mb-5" style={{ '--panel-accent': '#facc15' }}>
-          <h3><ScrollTypewriter text="FEATURED PROJECTS" speed={34} /></h3>
+          <h3><ScrollTypewriter text="FEATURED WORK" speed={34} /></h3>
         </ScrollReveal>
         <div className="grid md:grid-cols-2 gap-8">
           {resumeData.projects.filter((project) => ['MediSync', 'FasalSathi', 'KisanSetu'].includes(project.title)).map((p, projectIndex) => (
@@ -122,29 +125,11 @@ const Projects = () => {
                     ))}
                   </div>
 
-                  {/* Expand Modal CTA */}
-                  <button
-                    onClick={() => openModal(p)}
-                    className="w-full py-2.5 bg-[#171720] hover:bg-zinc-800 text-white font-['Fira_Code'] font-bold text-xs uppercase border border-gray-700 flex items-center justify-center gap-2 transition-colors"
-                  >
-                    <i className="fa-solid fa-expand text-xs text-[#facc15]"></i>
-                    VIEW FULL SYSTEM MODAL & WORKFLOW
-                  </button>
+                  <ProjectActionButtons className="mt-4" accent={getProjectAccent(p)} actions={[
+                    { kind: 'view-project', label: 'VIEW FULL SYSTEM MODAL & WORKFLOW', onClick: () => openModal(p) },
+                    p.github && { kind: 'github', label: 'VIEW GITHUB REPOSITORY', href: p.github, external: true, onClick: () => playCyberBeep(900, 'sine', 0.03) },
+                  ]} />
                 </div>
-              </div>
-              
-              {/* Bottom GitHub Links Action Bar */}
-              <div className="border-t-2 border-inherit bg-[#0a0a0c]">
-                <a 
-                  href={p.github} 
-                  target="_blank" 
-                  rel="noreferrer" 
-                  onClick={() => playCyberBeep(900, 'sine', 0.03)}
-                  className="block w-full bg-[#0f0f13] text-white font-['Fira_Code'] font-bold uppercase text-center py-3.5 hover:bg-white hover:text-black transition-colors text-xs flex items-center justify-center gap-2"
-                >
-                  <span>VIEW GITHUB REPOSITORY</span>
-                  <i className="fa-brands fa-github text-sm"></i>
-                </a>
               </div>
             </div>
             )}
@@ -155,7 +140,7 @@ const Projects = () => {
         {/* More Projects */}
         <div className="more-projects-section">
           <ScrollReveal className="projects-subheading more-projects-heading" style={{ '--panel-accent': '#a855f7' }}>
-            <h3><ScrollTypewriter text="MORE PROJECTS" speed={34} /></h3>
+            <h3><ScrollTypewriter text="MORE WORK" speed={34} /></h3>
             <p>Exploring more ideas through software, intelligent systems and digital experiences.</p>
           </ScrollReveal>
           <div className="grid gap-6 md:grid-cols-2">
@@ -228,15 +213,10 @@ const Projects = () => {
               </div>
 
               {/* Action Buttons */}
-              <div className="pt-4 border-t-2 border-zinc-800 flex flex-wrap gap-4">
-                <a 
-                  href={selectedProject.github} 
-                  target="_blank" 
-                  rel="noreferrer"
-                  className="neo-btn flex-1 py-3 text-xs font-black"
-                >
-                  VIEW GITHUB REPOSITORY <i className="fa-brands fa-github ml-1.5"></i>
-                </a>
+              <div className="pt-4 border-t-2 border-zinc-800 flex flex-wrap items-start gap-4">
+                <ProjectActionButtons className="flex-1" accent={getProjectAccent(selectedProject)} actions={[
+                  selectedProject.github && { kind: 'github', label: 'VIEW GITHUB REPOSITORY', href: selectedProject.github, external: true },
+                ]} />
                 <button 
                   onClick={closeModal}
                   className="px-6 py-3 border-2 border-zinc-700 text-gray-400 hover:text-white font-['Fira_Code'] font-bold text-xs uppercase"

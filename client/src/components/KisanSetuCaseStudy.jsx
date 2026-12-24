@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import ScrollReveal from './ScrollReveal';
 import ScrollTypewriter from './ScrollTypewriter';
+import ScrollProgressIndicator from './ScrollProgressIndicator';
 import { KisanSetuVisualization } from './KisanSetuShowcase';
 import { navigateToContact } from '../utils/navigation';
 
@@ -61,7 +62,6 @@ const KisanFlowDiagram = ({ items }) => (
 
 const KisanSetuCaseStudy = () => {
   const [activeSection, setActiveSection] = useState(studySections[0].id);
-  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -72,20 +72,8 @@ const KisanSetuCaseStudy = () => {
     }, { rootMargin: '-22% 0px -62% 0px', threshold: [0, .2] });
     sectionElements.forEach((element) => observer.observe(element));
 
-    let frameId;
-    const updateProgress = () => {
-      cancelAnimationFrame(frameId);
-      frameId = requestAnimationFrame(() => {
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        setProgress(maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0);
-      });
-    };
-    updateProgress();
-    window.addEventListener('scroll', updateProgress, { passive: true });
     return () => {
       observer.disconnect();
-      cancelAnimationFrame(frameId);
-      window.removeEventListener('scroll', updateProgress);
     };
   }, []);
 
@@ -111,8 +99,7 @@ const KisanSetuCaseStudy = () => {
 
       <div className="mx-auto mt-14 grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:px-8">
         <aside className="fasal-page-nav kisan-page-nav h-max border-2 border-zinc-800 bg-[#0f0f13] p-3 shadow-[6px_6px_0px_#000] lg:sticky lg:top-24">
-          <div className="flex items-center justify-between gap-3 border-b-2 border-zinc-800 pb-3"><span className="font-['Fira_Code'] text-[10px] font-bold uppercase tracking-widest text-[#facc15]">ON THIS PAGE</span><span className="font-['Fira_Code'] text-[10px] text-gray-500">{Math.round(progress)}%</span></div>
-          <div className="fasal-progress-track kisan-progress-track mt-3"><span style={{ width: `${progress}%` }}></span></div>
+          <ScrollProgressIndicator labelClassName="text-[#facc15]" trackClassName="kisan-progress-track" />
           <nav className="mt-3 grid gap-1.5" aria-label="KisanSetu case study sections">
             {studySections.map((section) => <a key={section.id} href={`#${section.id}`} className={`fasal-page-nav-link ${activeSection === section.id ? 'is-active' : ''}`} style={{ '--section-accent': section.accent }}><span>{section.number}</span><strong>{section.title}</strong></a>)}
           </nav>

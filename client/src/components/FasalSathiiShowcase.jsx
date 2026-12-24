@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { playCyberBeep } from '../utils/audio';
 import ScrollTypewriter from './ScrollTypewriter';
+import ProjectActionButtons from './ProjectActionButtons';
 
 const showcaseStack = ['React', 'Python', 'FastAPI', 'TensorFlow'];
 
-export const FasalSathiiVisualization = ({ compact = false }) => {
+export const FasalSathiiVisualV2 = ({ compact = false }) => {
   const visualizationRef = useRef(null);
   const [hasEntered, setHasEntered] = useState(false);
   const [isActive, setIsActive] = useState(false);
@@ -46,97 +47,46 @@ export const FasalSathiiVisualization = ({ compact = false }) => {
   return (
     <div
       ref={visualizationRef}
-      className={`fasal-visualization ${compact ? 'fasal-visualization-compact' : ''} ${hasEntered ? 'fasal-has-entered' : ''} ${isActive ? 'fasal-is-active' : ''}`}
+      className={`fasal-v2-visualization ${compact ? 'fasal-v2-compact' : ''} ${hasEntered ? 'fasal-v2-has-entered' : ''} ${isActive ? 'fasal-v2-is-active' : ''}`}
       role="img"
-      aria-label="Animated FasalSathii intelligent agriculture visualization"
+      aria-label="FasalSathii 3D AI crop scanning demonstration"
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >
-      <span className="fasal-cursor-spotlight" aria-hidden="true"></span>
-      <div className="fasal-viz-topline"><span><i className="fa-solid fa-circle"></i> AGRITECH SYSTEM</span><i className="fa-solid fa-seedling" aria-hidden="true"></i></div>
-      <div className="fasal-viz-stage">
-        <div className="fasal-viz-wordmark">
-          <ScrollTypewriter as="strong" text="FASALSATHII" speed={28} />
-          <span>INTELLIGENT AGRICULTURE</span>
-        </div>
-        <svg className="fasal-viz-svg" viewBox="0 0 500 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-          <g className="fasal-grid-lines">
-            <path className="fasal-grid-horizontal" d="M26 22 H474 M26 62 H474 M26 102 H474 M26 142 H474 M26 182 H474 M26 222 H474 M26 262 H474" />
-            <path className="fasal-grid-vertical" d="M46 12 V288 M106 12 V288 M166 12 V288 M226 12 V288 M286 12 V288 M346 12 V288 M406 12 V288 M466 12 V288" />
-          </g>
-          <g className="fasal-grid-nodes" aria-hidden="true">
-            <circle className="fasal-grid-node" cx="106" cy="102" r="2" />
-            <circle className="fasal-grid-node" cx="286" cy="142" r="2" />
-            <circle className="fasal-grid-node" cx="406" cy="222" r="2" />
-            <circle className="fasal-grid-node" cx="166" cy="262" r="2" />
-          </g>
-          <g className="fasal-corner-brackets">
-            <path className="fasal-bracket fasal-bracket-tl" d="M130 52 V30 H152" />
-            <path className="fasal-bracket fasal-bracket-tr" d="M348 30 H370 V52" />
-            <path className="fasal-bracket fasal-bracket-bl" d="M130 248 V270 H152" />
-            <path className="fasal-bracket fasal-bracket-br" d="M348 270 V248 H370" />
-          </g>
-          <rect className="fasal-scan-box" x="130" y="30" width="240" height="240" />
-          <g className="fasal-radar-waves" aria-hidden="true">
-            <circle className="fasal-radar-wave fasal-radar-wave-one" cx="250" cy="149" r="62" />
-            <circle className="fasal-radar-wave fasal-radar-wave-two" cx="250" cy="149" r="62" />
-          </g>
-          <g className="fasal-leaf">
-            <path
-              className="fasal-leaf-outline"
-              d="M248 270 C200 244 165 205 165 155 C166 99 205 58 259 34 C294 72 330 114 325 164 C320 216 280 255 248 270 Z"
-            />
-            <path className="fasal-leaf-vein fasal-leaf-stem" d="M248 270 C252 215 256 140 259 34" />
-            <path className="fasal-leaf-vein fasal-vein-one" d="M251 245 C226 224 198 199 180 175" />
-            <path className="fasal-leaf-vein fasal-vein-two" d="M254 220 C280 198 304 174 320 147" />
-            <path className="fasal-leaf-vein fasal-vein-three" d="M255 192 C230 175 207 153 188 129" />
-            <path className="fasal-leaf-vein fasal-vein-four" d="M257 162 C282 143 302 118 313 95" />
-            <path className="fasal-leaf-vein fasal-vein-five" d="M258 132 C241 116 224 98 214 79" />
-            <path className="fasal-leaf-vein fasal-vein-six" d="M259 98 C272 83 282 67 287 54" />
-            <g className="fasal-energy-pulses" aria-hidden="true">
-              <circle className="fasal-energy-pulse fasal-energy-pulse-one" cx="249" cy="251" r="3" />
-              <circle className="fasal-energy-pulse fasal-energy-pulse-two" cx="253" cy="209" r="3" />
-              <circle className="fasal-energy-pulse fasal-energy-pulse-three" cx="256" cy="166" r="3" />
-            </g>
-          </g>
-          <line className="fasal-scan-axis" x1="130" y1="149" x2="370" y2="149" />
-          <circle className="fasal-scan-axis-dot" cx="370" cy="149" r="4" />
-          <g className="fasal-scan-sweep" aria-hidden="true">
-            <rect className="fasal-scan-trail" x="131" y="30" width="238" height="24" />
-            <line className="fasal-scan-line" x1="131" y1="30" x2="369" y2="30" />
-            <circle className="fasal-scan-pulse" cx="369" cy="30" r="4" />
-          </g>
-        </svg>
-        <div className="fasal-data-particles" aria-hidden="true">
-          <i className="fasal-data-particle fasal-data-particle-one"></i>
-          <i className="fasal-data-particle fasal-data-particle-two"></i>
-          <i className="fasal-data-particle fasal-data-particle-three"></i>
-        </div>
-        <strong className="fasal-viz-caption">SMART CROP ANALYSIS</strong>
-        <span className="fasal-viz-microcopy">DETECT · ANALYSE · ADVISE</span>
-      </div>
-      <div className="fasal-viz-footer">
-        <span><i className="fa-solid fa-circle"></i> CROP MONITORING</span>
-        <span>AI ASSISTED</span>
-      </div>
+      <span className="fasal-v2-border" aria-hidden="true" />
+      <div className="fasal-v2-topline"><span>● AGRITECH SYSTEM // AI CROP VISION</span><span>DEMO MODE</span></div>
+      <div className="fasal-v2-wordmark"><ScrollTypewriter as="strong" text="FASALSATHII" speed={28} /><span>INTELLIGENT AGRICULTURE</span></div>
+      <svg className="fasal-v2-svg" viewBox="0 0 500 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs><pattern id="fasal-v2-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" className="fasal-v2-grid-line" /></pattern></defs>
+        <rect width="500" height="300" fill="url(#fasal-v2-grid)" className="fasal-v2-grid-fill" />
+        <path d="M80 245h340l-34 25H114z" className="fasal-v2-platform-shadow" />
+        <path d="M95 232h310l25 15H70z" className="fasal-v2-platform-top" />
+        <path d="M70 247h360v11H104z" className="fasal-v2-platform-side" />
+        <path d="M90 84h110M300 84h110M91 205h100M309 205h100" className="fasal-v2-data-path" />
+        <circle cx="90" cy="84" r="4" className="fasal-v2-data-node" /><circle cx="410" cy="84" r="4" className="fasal-v2-data-node" /><circle cx="91" cy="205" r="4" className="fasal-v2-data-node" /><circle cx="409" cy="205" r="4" className="fasal-v2-data-node" />
+        <g className="fasal-v2-analysis-panel"><rect x="26" y="62" width="110" height="48" /><text x="38" y="80">AI DETECTION</text><text x="38" y="96">CROP VISION // READY</text><path d="M38 102h74" /></g>
+        <g className="fasal-v2-progress-panel"><rect x="364" y="62" width="110" height="48" /><text x="376" y="80">SCAN PROGRESS</text><path d="M376 95h82" /><path d="M376 95h52" className="fasal-v2-progress" /><text x="376" y="103">DEMO ANALYSIS</text></g>
+        <rect x="146" y="55" width="208" height="150" className="fasal-v2-scan-frame" />
+        <path d="M146 79V55h24M330 55h24v24M146 181v24h24M330 205h24v-24" className="fasal-v2-bracket" />
+        <g className="fasal-v2-radar"><circle cx="250" cy="131" r="72" /><circle cx="250" cy="131" r="58" /></g>
+        <g className="fasal-v2-leaf fasal-v2-leaf-float">
+          <path className="fasal-v2-leaf-shadow" d="M248 196c-39-22-66-59-59-99 8-42 44-66 92-78 21 40 24 78 5 111-11 19-25 40-38 66Z" />
+          <path className="fasal-v2-leaf-body" d="M248 193c-39-22-66-59-59-99 8-42 44-66 92-78 21 40 24 78 5 111-11 19-25 40-38 66Z" />
+          <path className="fasal-v2-leaf-stem" d="M248 210c5-46 15-103 33-194" />
+          <path className="fasal-v2-leaf-vein" d="M252 188c-19-14-37-32-52-52M257 165c26-14 44-30 58-51M262 139c-20-13-34-27-47-43M267 113c20-12 32-25 43-42M272 84c-14-10-23-20-30-32" />
+          <circle cx="252" cy="165" r="4" className="fasal-v2-detection-marker" /><circle cx="267" cy="113" r="4" className="fasal-v2-detection-marker" />
+        </g>
+        <g className="fasal-v2-scan-beam"><rect x="148" y="57" width="204" height="18" /><line x1="148" y1="66" x2="352" y2="66" /><circle cx="350" cy="66" r="4" /></g>
+        <circle cx="250" cy="131" r="5" className="fasal-v2-core-pulse" />
+        <circle cx="90" cy="84" r="3" className="fasal-v2-packet fasal-v2-packet-one" /><circle cx="410" cy="84" r="3" className="fasal-v2-packet fasal-v2-packet-two" />
+      </svg>
+      <div className="fasal-v2-caption"><strong>SMART CROP ANALYSIS</strong><span>DETECT · ANALYSE · ADVISE</span></div>
+      <div className="fasal-v2-footer"><span>● CROP MONITORING</span><span>AI ASSISTED</span></div>
     </div>
   );
 };
 
-const handleMagneticButtonMove = (event) => {
-  if (event.pointerType !== 'mouse') return;
-  const button = event.currentTarget;
-  const bounds = button.getBoundingClientRect();
-  const x = ((event.clientX - (bounds.left + bounds.width / 2)) / bounds.width) * 8;
-  const y = ((event.clientY - (bounds.top + bounds.height / 2)) / bounds.height) * 8;
-  button.style.setProperty('--magnetic-x', `${x.toFixed(2)}px`);
-  button.style.setProperty('--magnetic-y', `${y.toFixed(2)}px`);
-};
-
-const resetMagneticButton = (event) => {
-  event.currentTarget.style.setProperty('--magnetic-x', '0px');
-  event.currentTarget.style.setProperty('--magnetic-y', '0px');
-};
+export const FasalSathiiVisualization = FasalSathiiVisualV2;
 
 const FasalSathiiShowcase = ({ project }) => (
   <article id="project-fasalsathi" className="fasal-showcase">
@@ -150,7 +100,7 @@ const FasalSathiiShowcase = ({ project }) => (
     <div className="fasal-showcase-body">
       <div className="grid min-w-0 fasal-showcase-grid">
         <a href="/projects/fasalsathii" onClick={() => { playCyberBeep(850, 'sine', 0.04); window.scrollTo(0, 0); }} className="fasal-visualization-link" aria-label="Open FasalSathii case study">
-          <FasalSathiiVisualization />
+          <FasalSathiiVisualV2 />
         </a>
         <div className="fasal-showcase-info min-w-0 px-3 py-1 sm:px-4 lg:pl-4 lg:pr-1">
         <span className="fasal-project-category font-['Fira_Code'] text-[10px] font-bold uppercase tracking-[0.18em] text-[#10b981]"><ScrollTypewriter text="03 / AGRITECH & ARTIFICIAL INTELLIGENCE" speed={18} /></span>
@@ -171,14 +121,10 @@ const FasalSathiiShowcase = ({ project }) => (
           <strong>FOCUS:</strong> Smart irrigation, crop care &amp; mandi prices.
         </div>
 
-        <div className="mt-5">
-          <a href="/projects/fasalsathii" onPointerMove={handleMagneticButtonMove} onPointerLeave={resetMagneticButton} onClick={() => { playCyberBeep(850, 'sine', 0.04); window.scrollTo(0, 0); }} className="fasal-case-study">
-            EXPLORE CASE STUDY <span aria-hidden="true">↗</span>
-          </a>
-          <a href={project.github} target="_blank" rel="noreferrer" onClick={() => playCyberBeep(900, 'sine', 0.03)} className="fasal-github mt-3 justify-end font-['Fira_Code'] text-[10px] font-bold uppercase text-gray-500">
-            GITHUB REPOSITORY ↗
-          </a>
-        </div>
+        <ProjectActionButtons className="mt-5" accent="#10b981" actions={[
+          { kind: 'case-study', label: 'EXPLORE CASE STUDY', href: '/projects/fasalsathii', onClick: () => { playCyberBeep(850, 'sine', 0.04); window.scrollTo(0, 0); } },
+          project.github && { kind: 'github', label: 'GITHUB REPOSITORY', href: project.github, external: true, onClick: () => playCyberBeep(900, 'sine', 0.03) },
+        ]} />
         </div>
       </div>
     </div>

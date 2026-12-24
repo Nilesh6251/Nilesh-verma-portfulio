@@ -4,10 +4,10 @@ import ScrollTypewriter from './ScrollTypewriter';
 import CertificationCard from './CertificationCard';
 
 const expertise = [
-  { icon: 'fa-layer-group', title: 'FULL-STACK DEVELOPMENT', stack: 'Next.js · React · Node.js', color: 'border-[#3b82f6]', accent: 'text-[#3b82f6]', shadow: '!shadow-[4px_4px_0px_#3b82f6]' },
-  { icon: 'fa-brain', title: 'ARTIFICIAL INTELLIGENCE', stack: 'Vertex AI · Gemini Vision · Python', color: 'border-[#a855f7]', accent: 'text-[#a855f7]', shadow: '!shadow-[4px_4px_0px_#a855f7]' },
-  { icon: 'fa-cloud', title: 'CLOUD TECHNOLOGIES', stack: 'Google Cloud · AWS · Firebase', color: 'border-[#10b981]', accent: 'text-[#10b981]', shadow: '!shadow-[4px_4px_0px_#10b981]' },
-  { icon: 'fa-server', title: 'BACKEND ENGINEERING', stack: 'FastAPI · Express · MongoDB', color: 'border-[#facc15]', accent: 'text-[#facc15]', shadow: '!shadow-[4px_4px_0px_#facc15]' },
+  { icon: 'fa-layer-group', title: 'FULL-STACK DEVELOPMENT', stack: 'Next.js · React · Node.js · Tailwind CSS', color: 'border-[#3b82f6]', accent: 'text-[#3b82f6]', shadow: '!shadow-[4px_4px_0px_#3b82f6]' },
+  { icon: 'fa-brain', title: 'ARTIFICIAL INTELLIGENCE', stack: 'LLMs · RAG · LangChain · AI Agents', color: 'border-[#a855f7]', accent: 'text-[#a855f7]', shadow: '!shadow-[4px_4px_0px_#a855f7]' },
+  { icon: 'fa-cloud', title: 'CLOUD TECHNOLOGIES', stack: 'AWS Fundamentals · Docker · Vercel', color: 'border-[#10b981]', accent: 'text-[#10b981]', shadow: '!shadow-[4px_4px_0px_#10b981]' },
+  { icon: 'fa-server', title: 'BACKEND ENGINEERING', stack: 'FastAPI · Express.js · MongoDB · SQL', color: 'border-[#facc15]', accent: 'text-[#facc15]', shadow: '!shadow-[4px_4px_0px_#facc15]' },
 ];
 
 const credentials = [
@@ -48,20 +48,17 @@ const About = () => (
       <div className="grid lg:grid-cols-12 gap-7 items-start">
         <ScrollReveal className="lg:col-span-5 portfolio-reveal" style={{ '--panel-accent': '#3b82f6' }}>
           <article className="neo-card p-5 sm:p-6 border-[#3b82f6] !shadow-[7px_7px_0px_#3b82f6]">
-          <div className="flex items-center gap-4 pb-5 border-b-2 border-zinc-800">
-            <img src="/nilesh.jpeg" alt="Nilesh Verma" className="w-20 h-20 object-cover border-2 border-white shadow-[4px_4px_0px_#a855f7]" />
-            <div>
+            <div className="pb-5 border-b-2 border-zinc-800">
               <h3 className="text-2xl font-black uppercase text-white"><ScrollTypewriter text={resumeData.personal.name} speed={34} /></h3>
               <ScrollTypewriter as="p" text="AI & Full Stack Developer" speed={18} delay={120} className="font-['Fira_Code'] text-xs font-bold text-[#3b82f6] uppercase mt-1" />
             </div>
-          </div>
-          <ScrollTypewriter as="p" text="I build practical full-stack and AI products that turn complex workflows into reliable, user-focused experiences. My work combines modern JavaScript, Python APIs, cloud services, and thoughtful product engineering." speed={7} delay={180} className="text-gray-200 text-sm leading-relaxed py-5" />
-          <div className="grid grid-cols-2 border-t-2 border-zinc-800">
-            <div className="py-3 pr-3 border-r-2 border-zinc-800"><span className="block text-[10px] text-[#a855f7] font-['Fira_Code'] font-bold uppercase">EDUCATION</span><span className="text-sm font-bold text-white">B.Tech IT</span></div>
-            <div className="py-3 pl-3"><span className="block text-[10px] text-[#a855f7] font-['Fira_Code'] font-bold uppercase">GRADUATION</span><span className="text-sm font-bold text-white">Expected 2028</span></div>
-            <div className="py-3 pr-3 border-r-2 border-t-2 border-zinc-800"><span className="block text-[10px] text-[#10b981] font-['Fira_Code'] font-bold uppercase">LOCATION</span><span className="text-sm font-bold text-white">Bhopal, India</span></div>
-            <div className="py-3 pl-3 border-t-2 border-zinc-800"><span className="block text-[10px] text-[#10b981] font-['Fira_Code'] font-bold uppercase">FOCUS</span><span className="text-sm font-bold text-white">AI · Cloud · Web</span></div>
-          </div>
+            <ScrollTypewriter as="p" text="I build practical full-stack and AI products that turn complex workflows into reliable, user-focused experiences. My work combines modern JavaScript, Python APIs, cloud services, and thoughtful product engineering. I also serve as Public Relations Head (PR Head) at DevLinkHub, building strategic partnerships and connecting developer communities with technical initiatives." speed={7} delay={180} className="text-gray-200 text-sm leading-relaxed py-5" />
+            <div className="grid grid-cols-2 border-t-2 border-zinc-800">
+              <div className="py-3 pr-3 border-r-2 border-zinc-800"><span className="block text-[10px] text-[#a855f7] font-['Fira_Code'] font-bold uppercase">EDUCATION</span><span className="text-sm font-bold text-white">B.Tech IT</span></div>
+              <div className="py-3 pl-3"><span className="block text-[10px] text-[#a855f7] font-['Fira_Code'] font-bold uppercase">GRADUATION</span><span className="text-sm font-bold text-white">Expected 2028</span></div>
+              <div className="py-3 pr-3 border-r-2 border-t-2 border-zinc-800"><span className="block text-[10px] text-[#10b981] font-['Fira_Code'] font-bold uppercase">LOCATION</span><span className="text-sm font-bold text-white">Bhopal, India</span></div>
+              <div className="py-3 pl-3 border-t-2 border-zinc-800"><span className="block text-[10px] text-[#10b981] font-['Fira_Code'] font-bold uppercase">FOCUS</span><span className="text-sm font-bold text-white">AI · Cloud · Web</span></div>
+            </div>
           </article>
         </ScrollReveal>
 
@@ -95,7 +92,7 @@ const About = () => (
           </div>
           <i className="fa-solid fa-certificate text-[#facc15] text-2xl"></i>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 auto-rows-fr">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-fr">
           {credentials.map((certification, index) => (
             <CertificationCard key={certification.title} certification={certification} index={index} />
           ))}
