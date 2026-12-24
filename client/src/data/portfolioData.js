@@ -125,7 +125,6 @@ export const resumeData = {
         { label: 'Cloud Infrastructure', detail: 'Cloud-native services on Google Cloud Platform and Firebase with CI/CD deployment pipelines.' }
       ],
       tags: ['React Native', 'FastAPI', 'Python', 'MongoDB', 'Gemini Vision', 'Groq Llama-3', 'Whisper', 'GCP', 'Firebase'],
-      github: 'https://github.com/Nilesh6251/medicine-.git',
       color: 'border-[#a855f7]',
       headerBg: 'bg-[#a855f7]',
       headerText: 'text-black',
@@ -164,7 +163,6 @@ export const resumeData = {
         { label: 'FastAPI Service Architecture', detail: 'REST APIs, SQLAlchemy and PostgreSQL provide the persistence layer while JWT protects authenticated procurement workflows.' }
       ],
       tags: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'REST API', 'JWT'],
-      github: 'https://github.com/Nilesh6251/KisanSetu.git',
       color: 'border-[#facc15]',
       headerBg: 'bg-[#facc15]',
       headerText: 'text-black',
@@ -184,7 +182,6 @@ export const resumeData = {
         { label: 'Full-Stack Support', detail: 'Node.js, Express.js, MongoDB and REST APIs provide the documented software direction for user, device and accident records.' }
       ],
       tags: ['ESP32', 'MPU6050', 'MQ-3', 'IR Sensor', 'BLE', 'React Native', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs', 'Embedded C/C++', 'GPS Integration'],
-      github: 'https://github.com/Nilesh6251/safe-ride-guardian.git',
       color: 'border-[#f97316]',
       headerBg: 'bg-[#f97316]',
       headerText: 'text-black',

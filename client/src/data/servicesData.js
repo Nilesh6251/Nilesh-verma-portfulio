@@ -26,7 +26,7 @@ export const servicesData = [
       { title: 'S.A. Enterprises', url: 'https://s-a-enterprises-website.vercel.app/', note: 'Business website and digital presence' },
       { title: 'DevLinkHub', url: 'https://devlinkhub.in/', note: 'Developer community and collaboration platform' },
       { title: 'The Arrival X', url: 'https://www.thearrivalx.in/', note: 'Brand-led web experience and presentation' },
-      { title: 'Apex Photo Club', url: 'https://apexphotoclub.in/', note: 'High-aesthetic photography platform with responsive masonry, category filtering and lightbox viewing' },
+      { title: 'Apex Photo Club', url: 'https://www.apexphotoclub.in/', note: 'High-aesthetic photography platform with responsive masonry, category filtering and lightbox viewing' },
     ],
   },
   {
@@ -93,7 +93,7 @@ export const servicesData = [
       { title: 'FINALIZE & DELIVER', description: 'Refine the designs based on feedback and deliver the required formats.' },
     ],
     related: [
-      { title: 'Apex Photo Club', url: 'https://apexphotoclub.in/', note: 'Visual presentation and gallery direction' },
+      { title: 'Apex Photo Club', url: 'https://www.apexphotoclub.in/', note: 'Visual presentation and gallery direction' },
     ],
   },
   {
@@ -208,7 +208,7 @@ export const servicesData = [
     related: [
       { title: 'MediSync', url: '/projects/medisync', note: 'Connected healthcare interface workflows' },
       { title: 'KisanSetu', url: '/projects/kisansetu', note: 'Procurement workflow and dashboard presentation' },
-      { title: 'Apex Photo Club', url: 'https://apexphotoclub.in/', note: 'Photography website interface and gallery experience' },
+      { title: 'Apex Photo Club', url: 'https://www.apexphotoclub.in/', note: 'Photography website interface and gallery experience' },
     ],
   },
 ];
