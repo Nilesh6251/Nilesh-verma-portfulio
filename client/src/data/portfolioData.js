@@ -2,7 +2,7 @@ export const resumeData = {
   personal: {
     name: 'NILESH VERMA',
     title: 'B.Tech Information Technology Student',
-    role: 'AI & Full Stack Developer (Next.js · Node.js · FastAPI)',
+    role: 'AI & Full Stack Developer (Next.js · Node.js · Express.js . FastAPI)',
     email: 'nileshverma0052@gmail.com',
     phone: '+91 9754512932',
     location: 'Bhopal, Madhya Pradesh, India',
@@ -34,9 +34,9 @@ export const resumeData = {
   ],
 
   technicalSkills: {
-    languages: ['JavaScript (ES6+)', 'Python', 'C++', 'C'],
-    frontend: ['Next.js (App Router / SSR)', 'React.js', 'React Native (Expo)', 'Tailwind CSS', 'HTML5', 'CSS3'],
-    backend: ['Node.js', 'Express.js', 'FastAPI', 'REST APIs', 'WebSockets', 'JWT Authentication'],
+    languages: ['JavaScript', 'Python', 'C++', 'C'],
+    frontend: ['Next.js', 'React.js', 'React Native', 'Tailwind CSS', 'HTML5', 'CSS3'],
+    backend: ['Node.js', 'Express.js', 'FastAPI', 'REST APIs','JWT Authentication'],
     cloud: ['AWS (Cloud Fundamentals Certified)', 'Google Cloud (GCP)', 'Firebase', 'CI/CD Pipelines'],
     databases: ['SQL', 'MongoDB'],
     tools: ['Git', 'GitHub', 'Postman', 'VS Code', 'Docker']
@@ -99,7 +99,7 @@ export const resumeData = {
 
   achievements: [
     {
-      title: '2nd Runner-Up — Internal Smart India Hackathon (SIH) 2025',
+      title: '4th position — Internal Smart India Hackathon (SIH) 2025',
       org: 'Bansal Institute of Science & Technology',
       desc: 'Awarded 2nd Runner-Up position for engineering FasalSathi, an AI-powered smart agriculture platform integrating Computer Vision disease detection with automated localized farmer advisories.'
     },
