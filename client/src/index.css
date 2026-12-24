@@ -3519,6 +3519,7 @@ html[data-tab-hidden="true"] *, html[data-tab-hidden="true"] *::before, html[dat
   min-width: 0;
 }
 .project-action-buttons-single { grid-template-columns: minmax(0, 1fr); }
+.project-actions-featured { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); }
 .project-action-button {
   position: relative;
   display: grid;
@@ -3555,6 +3556,7 @@ html[data-tab-hidden="true"] *, html[data-tab-hidden="true"] *::before, html[dat
 .project-action-button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 @media (max-width: 560px) {
   .project-action-buttons { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .project-actions-featured { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .project-action-button, .project-action-arrow { transition: none; }

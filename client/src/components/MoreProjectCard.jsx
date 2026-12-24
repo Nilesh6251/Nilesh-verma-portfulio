@@ -198,11 +198,11 @@ const MoreProjectCard = ({ project, index, onOpenModal }) => {
         <div className="more-project-tags" aria-label={`${project.title} technology stack`}>
           {project.tags.map((tag, tagIndex) => <span key={tag} style={{ '--tag-delay': `${tagIndex * 55}ms` }}>{tag}</span>)}
         </div>
-        <ProjectActionButtons className="more-project-actions" accent={accent} actions={[
+        <ProjectActionButtons className={`more-project-actions ${hasCaseStudy ? 'project-actions-featured' : ''}`} accent={accent} actions={[
           hasCaseStudy
             ? { kind: 'case-study', label: 'EXPLORE CASE STUDY', href: '/projects/safe-ride-guardian', onClick: () => { playCyberBeep(850, 'sine', 0.04); window.scrollTo(0, 0); } }
             : { kind: 'view-project', label: 'VIEW PROJECT', onClick: () => { playCyberBeep(800, 'sine', 0.04); onOpenModal(project); } },
-          project.github && { kind: 'github', label: 'GITHUB REPOSITORY', href: project.github, external: true, onClick: () => playCyberBeep(900, 'sine', 0.03) },
+          project.github && { kind: 'github', label: isSafeRide ? 'GITHUB' : 'GITHUB REPOSITORY', href: project.github, external: true, onClick: () => playCyberBeep(900, 'sine', 0.03) },
         ]} />
       </div>
     </article>

@@ -135,7 +135,7 @@ const MediSyncShowcase = ({ project }) => (
           <strong className="mt-1 block text-sm uppercase text-white">AI-powered healthcare, medication adherence &amp; connected care.</strong>
         </div>
 
-        <ProjectActionButtons className="mt-6" accent="#a855f7" actions={[
+        <ProjectActionButtons className="mt-6 project-actions-featured" accent="#a855f7" actions={[
           { kind: 'case-study', label: 'EXPLORE CASE STUDY', href: '/projects/medisync', onClick: () => { playCyberBeep(850, 'sine', 0.04); window.scrollTo(0, 0); } },
           project.github && { kind: 'github', label: 'GITHUB REPOSITORY', href: project.github, external: true, onClick: () => playCyberBeep(900, 'sine', 0.03) },
         ]} />
