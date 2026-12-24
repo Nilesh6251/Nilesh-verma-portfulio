@@ -92,7 +92,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (isFasalCaseStudy || isKisanCaseStudy || isSafeRideCaseStudy || isMediSyncCaseStudy || servicePage) return undefined;
+    if (servicePage) return undefined;
     let frameId = 0;
     let timeoutId = 0;
     const scrollToHash = () => {

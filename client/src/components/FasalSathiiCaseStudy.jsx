@@ -68,7 +68,7 @@ const FasalSathiiCaseStudy = () => {
   const [activeSection, setActiveSection] = useState(studySections[0].id);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (!window.location.hash) window.scrollTo({ top: 0, behavior: 'instant' });
     const sectionElements = studySections.map((section) => document.getElementById(section.id)).filter(Boolean);
     const observer = new IntersectionObserver((entries) => {
       const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
