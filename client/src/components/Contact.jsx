@@ -49,20 +49,14 @@ const Contact = () => {
               <span className="contact-title-line text-[#3b82f6]"><ScrollTypewriter text="TOGETHER." speed={34} delay={120} /></span>
             </h2>
             <span className="contact-title-underline" aria-hidden="true" />
-            <ScrollTypewriter
-              as="p"
-              text="Open to meaningful projects, professional opportunities and innovative collaborations. Let’s turn ideas into impactful digital experiences."
-              speed={8}
-              delay={100}
-              className="mt-5 max-w-xl font-['Fira_Code'] text-sm leading-relaxed text-gray-300 sm:text-base"
-            />
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-gray-200 sm:text-lg">Open to meaningful projects, professional opportunities and innovative collaborations. Let’s turn ideas into impactful digital experiences.</p>
 
             <div className="contact-availability mt-6 inline-flex items-center gap-2 border border-emerald-500/50 px-3 py-2 font-['Fira_Code'] text-[10px] font-bold text-gray-200 sm:text-xs">
               <span className="contact-availability-dot" aria-hidden="true" />
               Open to opportunities &amp; collaborations
             </div>
 
-            <div className="contact-location mt-8 flex items-start gap-3 font-['Fira_Code'] text-xs leading-relaxed text-gray-400">
+            <div className="contact-location mt-8 flex items-start gap-3 text-base leading-relaxed text-gray-300">
               <i className="fa-solid fa-location-dot mt-0.5 text-[#3b82f6]" aria-hidden="true" />
               <div>
                 <strong className="block font-bold text-white">Bhopal, Madhya Pradesh, India</strong>

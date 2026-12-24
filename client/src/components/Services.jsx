@@ -19,25 +19,24 @@ const ServiceIcon = ({ type }) => {
 const Services = () => (
   <section id="services" className="services-section relative py-20 sm:py-24">
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <ScrollReveal className="mb-10 sm:mb-12">
-        <h2 className="text-4xl font-black uppercase tracking-tight text-white sm:text-6xl md:text-7xl">
+      <ScrollReveal className="mb-8 sm:mb-10">
+        <h2 className="portfolio-main-heading font-black uppercase tracking-tight text-white">
           <ScrollTypewriter text="DIGITAL SOLUTIONS." speed={38} />
         </h2>
-        <ScrollTypewriter as="p" text="I build websites, apps and SaaS platforms, design creative assets and brand identities, and manage social media." speed={8} delay={120} className="mt-4 max-w-3xl font-['Fira_Code'] text-sm leading-relaxed text-gray-400 sm:text-base" />
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-gray-300 sm:text-lg">I build websites, apps and SaaS products, and create the visual systems and content that support them.</p>
       </ScrollReveal>
 
       <div className="services-grid">
         {servicesData.map((service, index) => (
-          <ScrollReveal key={service.slug} delay={index * 90} className="h-full">
+          <ScrollReveal key={service.slug} delay={index * 45} className="h-full">
             <article className="service-card group h-full" style={{ '--service-accent': service.accent, '--service-tint': service.tint }}>
-              <div className="service-card-corner" aria-hidden="true" />
               <div className="service-card-head">
                 <span className="service-card-index">{service.number}</span>
                 <span className="service-card-icon"><ServiceIcon type={service.icon} /></span>
               </div>
               <div className="service-card-body">
-                <h3><ScrollTypewriter text={service.title} speed={27} delay={index * 90} /></h3>
-                <p><ScrollTypewriter text={service.description} speed={8} delay={index * 90 + 120} /></p>
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
               </div>
               <a href={`/services/${service.slug}`} onClick={() => { playCyberBeep(760, 'sine', 0.04); window.scrollTo(0, 0); }} className="service-card-link">
                 <span>{service.button}</span><span aria-hidden="true">↗</span>

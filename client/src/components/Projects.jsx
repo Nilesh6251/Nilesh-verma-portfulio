@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { playCyberBeep, playSuccessBeep } from '../utils/audio';
 import { resumeData } from '../data/portfolioData';
-import { projectAnchor } from '../data/technicalData';
 import ScrollReveal from './ScrollReveal';
 import ScrollTypewriter from './ScrollTypewriter';
 import MediSyncShowcase from './MediSyncShowcase';
@@ -41,100 +40,15 @@ const Projects = () => {
           <h3><ScrollTypewriter text="FEATURED WORK" speed={34} /></h3>
         </ScrollReveal>
         <div className="grid md:grid-cols-2 gap-8">
-          {resumeData.projects.filter((project) => ['MediSync', 'FasalSathi', 'KisanSetu'].includes(project.title)).map((p, projectIndex) => (
-            <ScrollReveal key={p.id} className={`${['MediSync', 'FasalSathi', 'KisanSetu'].includes(p.title) ? 'md:col-span-2 ' : ''}h-full ${['FasalSathi', 'KisanSetu'].includes(p.title) ? '' : 'portfolio-reveal'}`} delay={projectIndex * 110} style={{ '--panel-accent': p.headerBg === 'bg-[#a855f7]' ? '#a855f7' : p.headerBg === 'bg-[#10b981]' ? '#10b981' : p.headerBg === 'bg-[#facc15]' ? '#facc15' : '#3b82f6' }}>
-            {p.title === 'MediSync' ? (
-              <MediSyncShowcase project={p} />
-            ) : p.title === 'FasalSathi' ? (
-              <FasalSathiiShowcase project={p} />
-            ) : p.title === 'KisanSetu' ? (
-              <KisanSetuShowcase project={p} />
-            ) : (
-            <div 
-              id={projectAnchor(p.title).slice(1)}
-              className={`h-full neo-card p-0 flex flex-col border-2 ${p.color} ${p.shadow} group hover:-translate-y-1 transition-all duration-200`}
-            >
-              {/* Window Header */}
-              <div className={`${p.headerBg} ${p.headerText} font-['Fira_Code'] font-bold px-4 py-2.5 border-b-2 border-black flex items-center justify-between text-xs`}>
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 bg-black"></span>
-                  <span className="font-extrabold uppercase">{p.badge}</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 border border-black bg-white inline-block"></span>
-                  <span className="w-2 h-2 border border-black bg-white inline-block"></span>
-                  <span className="w-2 h-2 border border-black bg-white inline-block"></span>
-                </div>
-              </div>
-
-              {/* Card Body */}
-              <div className="bg-[#0f0f13] p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-6">
-                
-                {/* Title & Description */}
-                <div>
-                  <h3 className="text-2xl sm:text-3xl font-black uppercase mb-1 text-white group-hover:text-[#facc15] transition-colors">
-                    <ScrollTypewriter as="span" text={p.title} speed={34} delay={projectIndex * 90} />
-                  </h3>
-                  <p className="font-['Fira_Code'] text-xs font-bold text-[#facc15] mb-3 uppercase">
-                    <ScrollTypewriter text={p.sub} speed={20} delay={projectIndex * 90 + 120} />
-                  </p>
-                  
-                  {/* Comprehensive Tech Stack Banner */}
-                  <div className="bg-[#0a0a0c] border border-zinc-700 p-3 mb-4">
-                    <div className="text-[10px] font-['Fira_Code'] font-extrabold text-[#3b82f6] uppercase tracking-wider mb-1 flex items-center gap-1.5">
-                      <i className="fa-solid fa-layer-group"></i>
-                      <span>COMPREHENSIVE TECH STACK:</span>
-                    </div>
-                    <div className="font-['Fira_Code'] text-xs text-gray-200 font-semibold leading-relaxed">
-                      <ScrollTypewriter text={p.techStackText} speed={8} delay={projectIndex * 90 + 180} />
-                    </div>
-                  </div>
-
-                  <p className="text-gray-300 font-normal text-sm leading-relaxed mb-4">
-                    <ScrollTypewriter text={p.desc} speed={7} delay={projectIndex * 90 + 220} />
-                  </p>
-                </div>
-
-                {/* Deep Technical Architecture Breakdown */}
-                <div>
-                  <div className="border-t border-zinc-800 pt-4 mb-4">
-                    <div className="text-xs font-['Fira_Code'] font-bold text-gray-400 uppercase mb-2.5 flex items-center justify-between">
-                      <span>CORE ARCHITECTURE & MODULES:</span>
-                      <span className="text-[#10b981] font-mono text-[11px]">● PRODUCTION SPEC</span>
-                    </div>
-                    <div className="space-y-2">
-                      {p.techDeepDive.map((td, i) => (
-                        <div key={i} className="text-xs bg-[#14151f] border-l-2 border-[#3b82f6] p-2.5 text-gray-300">
-                          <span className="font-bold text-white font-['Fira_Code'] block mb-0.5">
-                            <ScrollTypewriter text={`▸ ${td.label}:`} speed={16} />
-                          </span>
-                          <span className="text-gray-300 leading-relaxed">
-                            <ScrollTypewriter text={td.detail} speed={7} delay={80} />
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Tech Tags Pills */}
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {p.tags.map(t => (
-                      <span key={t} className="font-['Fira_Code'] text-[11px] font-bold px-2.5 py-1 bg-[#0a0a0c] text-gray-300 border border-zinc-800">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-
-                  <ProjectActionButtons className="mt-4" accent={getProjectAccent(p)} actions={[
-                    { kind: 'view-project', label: 'VIEW FULL SYSTEM MODAL & WORKFLOW', onClick: () => openModal(p) },
-                    p.github && { kind: 'github', label: 'VIEW GITHUB REPOSITORY', href: p.github, external: true, onClick: () => playCyberBeep(900, 'sine', 0.03) },
-                  ]} />
-                </div>
-              </div>
-            </div>
-            )}
-            </ScrollReveal>
-          ))}
+          {resumeData.projects.filter((project) => ['MediSync', 'FasalSathi', 'KisanSetu'].includes(project.title)).map((project, index) => {
+            const showcase = project.title === 'MediSync'
+              ? <MediSyncShowcase project={project} />
+              : project.title === 'FasalSathi'
+                ? <FasalSathiiShowcase project={project} />
+                : <KisanSetuShowcase project={project} />;
+            const accent = project.title === 'MediSync' ? '#a855f7' : project.title === 'FasalSathi' ? '#10b981' : '#facc15';
+            return <ScrollReveal key={project.id} className="h-full md:col-span-2 portfolio-reveal" delay={index * 65} style={{ '--panel-accent': accent }}>{showcase}</ScrollReveal>;
+          })}
         </div>
 
         {/* More Projects */}

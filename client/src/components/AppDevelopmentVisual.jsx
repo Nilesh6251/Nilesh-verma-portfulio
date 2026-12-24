@@ -47,7 +47,7 @@ export default function AppDevelopmentVisual(){
     node.style.setProperty('--yaw',((e.clientX-box.left)/box.width-.5)*14+'deg')
     node.style.setProperty('--pitch',(.5-(e.clientY-box.top)/box.height)*10+'deg')
   }
-  return <div className="mobileLab" ref={ref} onPointerMove={tilt} onPointerLeave={()=>{ref.current.style.removeProperty('--yaw');ref.current.style.removeProperty('--pitch')}}>
+  return <div className="mobileLab portfolio-depth-restore" ref={ref} onPointerMove={tilt} onPointerLeave={()=>{ref.current.style.removeProperty('--yaw');ref.current.style.removeProperty('--pitch')}}>
     <div className="labSpace">
       <div className="labRig">
         <svg className="bus" viewBox="0 0 100 68"><path d="M10 13V54M90 13V54M10 34H90" stroke="#a855f7" opacity=".5"/><path d="M10 13V54M90 13V54M10 34H90" stroke="#e9d5ff" strokeDasharray="2 39"/></svg>

@@ -1,5 +1,5 @@
 import WebScene from './WebScene'
-import { useEffect, useRef, useState } from 'react';
+import { useEffect } from 'react';
 import { playCyberBeep } from '../utils/audio';
 import { navigateToContact, navigateToSection } from '../utils/navigation';
 import ScrollReveal from './ScrollReveal';
@@ -24,61 +24,12 @@ const WebsiteOfferIcon = ({ index }) => {
 };
 
 const WebsiteDevelopmentVisual = () => {
-  const visualRef = useRef(null);
-  const [inView, setInView] = useState(false);
-  const [hasEntered, setHasEntered] = useState(false);
-
-  useEffect(() => {
-    const node = visualRef.current;
-    if (!node) return undefined;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setHasEntered(true);
-        setInView(true);
-      } else setInView(false);
-    }, { threshold: 0.18 });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  const handlePointerMove = (event) => {
-    if (event.pointerType !== 'mouse' || !visualRef.current) return;
-    const bounds = visualRef.current.getBoundingClientRect();
-    const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
-    const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
-    const px = Math.max(-1, Math.min(1, x));
-    const py = Math.max(-1, Math.min(1, y));
-    visualRef.current.style.setProperty('--website-image-x', `${px * 1.1}deg`);
-    visualRef.current.style.setProperty('--website-image-y', `${py * -0.8}deg`);
-    visualRef.current.style.setProperty('--website-browser-x', `${px * 2}px`);
-    visualRef.current.style.setProperty('--website-browser-y', `${py * 1.2}px`);
-    visualRef.current.style.setProperty('--website-phone-x', `${px * -2.8}px`);
-    visualRef.current.style.setProperty('--website-phone-y', `${py * -1.8}px`);
-    visualRef.current.style.setProperty('--website-code-x', `${px * -1.4}px`);
-    visualRef.current.style.setProperty('--website-code-y', `${py * -1.6}px`);
-  };
-
-  const resetPointer = () => {
-    visualRef.current?.style.setProperty('--website-image-x', '0deg');
-    visualRef.current?.style.setProperty('--website-image-y', '0deg');
-    visualRef.current?.style.setProperty('--website-browser-x', '0px');
-    visualRef.current?.style.setProperty('--website-browser-y', '0px');
-    visualRef.current?.style.setProperty('--website-phone-x', '0px');
-    visualRef.current?.style.setProperty('--website-phone-y', '0px');
-    visualRef.current?.style.setProperty('--website-code-x', '0px');
-    visualRef.current?.style.setProperty('--website-code-y', '0px');
-  };
-
   return (
     <div
-      ref={visualRef}
-      className={`website-image-visual${hasEntered ? ' is-entered' : ''}${inView ? ' is-in-view' : ''}`}
-      aria-label="Layered 3D browser and responsive smartphone showing a modern website"
-      onPointerMove={handlePointerMove}
-      onPointerLeave={resetPointer}
+      className="website-image-visual"
+      aria-label="Flat website preview featuring original Apex Photo Club project photography"
     >
       <span className="website-image-frame" aria-hidden="true" />
-      <span className="website-image-border-runner" aria-hidden="true" />
       <WebScene />
       <div className="website-service-label"><b>01</b><strong>// WEBSITE DEVELOPMENT</strong><i /><i /><i /></div>
     </div>
@@ -86,32 +37,11 @@ const WebsiteDevelopmentVisual = () => {
 };
 
 const SaaSPlatformsVisual = () => {
-  const visualRef = useRef(null);
-
-  const handlePointerMove = (event) => {
-    if (event.pointerType !== 'mouse' || !visualRef.current) return;
-    const bounds = visualRef.current.getBoundingClientRect();
-    const x = Math.max(-1, Math.min(1, ((event.clientX - bounds.left) / bounds.width - 0.5) * 2));
-    const y = Math.max(-1, Math.min(1, ((event.clientY - bounds.top) / bounds.height - 0.5) * 2));
-    visualRef.current.style.setProperty('--saas-px', `${x * 3}px`);
-    visualRef.current.style.setProperty('--saas-py', `${y * -2}px`);
-    visualRef.current.style.setProperty('--saas-tilt', `${x * 1.2}deg`);
-  };
-
-  const resetPointer = () => {
-    visualRef.current?.style.setProperty('--saas-px', '0px');
-    visualRef.current?.style.setProperty('--saas-py', '0px');
-    visualRef.current?.style.setProperty('--saas-tilt', '0deg');
-  };
-
   return (
     <div
-      ref={visualRef}
       className="service-page-signal saas-visual"
       aria-label="Illustrative SaaS ecosystem with dashboard, cloud, API and database modules"
       role="img"
-      onPointerMove={handlePointerMove}
-      onPointerLeave={resetPointer}
     >
       <svg className="saas-visual-svg" viewBox="0 0 620 360" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
         <defs>
@@ -223,8 +153,7 @@ const SaaSPlatformsVisual = () => {
 };
 
 const BrandIdentityVisual = () => {
-  const visualRef = useRef(null);
-  const [activeSwatch, setActiveSwatch] = useState('#f97316');
+  const activeSwatch = '#f97316';
   const swatches = [
     { label: 'ORANGE', value: '#F97316' },
     { label: 'CORAL', value: '#FB923C' },
@@ -232,31 +161,12 @@ const BrandIdentityVisual = () => {
     { label: 'INK', value: '#111115' },
   ];
 
-  const handlePointerMove = (event) => {
-    if (event.pointerType !== 'mouse' || !visualRef.current) return;
-    const bounds = visualRef.current.getBoundingClientRect();
-    const x = Math.max(-1, Math.min(1, ((event.clientX - bounds.left) / bounds.width - 0.5) * 2));
-    const y = Math.max(-1, Math.min(1, ((event.clientY - bounds.top) / bounds.height - 0.5) * 2));
-    visualRef.current.style.setProperty('--brand-px', `${x * 3}px`);
-    visualRef.current.style.setProperty('--brand-py', `${y * -2}px`);
-    visualRef.current.style.setProperty('--brand-tilt', `${x * 1.1}deg`);
-  };
-
-  const resetPointer = () => {
-    visualRef.current?.style.setProperty('--brand-px', '0px');
-    visualRef.current?.style.setProperty('--brand-py', '0px');
-    visualRef.current?.style.setProperty('--brand-tilt', '0deg');
-  };
-
   return (
     <div
-      ref={visualRef}
       className="service-page-signal brand-visual"
       style={{ '--brand-highlight': activeSwatch }}
       aria-label="Illustrative brand identity system with logo, stationery, palette and packaging"
       role="img"
-      onPointerMove={handlePointerMove}
-      onPointerLeave={resetPointer}
     >
       <svg className="brand-visual-svg" viewBox="0 0 620 360" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
         <defs>
@@ -333,8 +243,6 @@ const BrandIdentityVisual = () => {
               tabIndex="0"
               role="button"
               aria-label={`Select ${swatch.label} ${swatch.value}`}
-              onPointerEnter={() => setActiveSwatch(swatch.value)}
-              onFocus={() => setActiveSwatch(swatch.value)}
             >
               <rect x={188 + index * 27} y="276" width="18" height="12" />
             </g>
@@ -350,26 +258,9 @@ const BrandIdentityVisual = () => {
 };
 
 const UIUXDesignStudio = () => {
-  const visualRef = useRef(null);
-  const handlePointerMove = (event) => {
-    if (event.pointerType !== 'mouse' || !visualRef.current) return;
-    const bounds = visualRef.current.getBoundingClientRect();
-    const x = Math.max(-1, Math.min(1, ((event.clientX - bounds.left) / bounds.width - 0.5) * 2));
-    const y = Math.max(-1, Math.min(1, ((event.clientY - bounds.top) / bounds.height - 0.5) * 2));
-    visualRef.current.style.setProperty('--uiux-pointer-x', `${x * 3}px`);
-    visualRef.current.style.setProperty('--uiux-pointer-y', `${y * -2}px`);
-    visualRef.current.style.setProperty('--uiux-tilt-x', `${y * -1.2}deg`);
-    visualRef.current.style.setProperty('--uiux-tilt-y', `${x * 1.8}deg`);
-  };
-  const resetPointer = () => {
-    visualRef.current?.style.setProperty('--uiux-pointer-x', '0px');
-    visualRef.current?.style.setProperty('--uiux-pointer-y', '0px');
-    visualRef.current?.style.setProperty('--uiux-tilt-x', '0deg');
-    visualRef.current?.style.setProperty('--uiux-tilt-y', '0deg');
-  };
 
   return (
-    <div ref={visualRef} className="service-page-signal uiux-design-studio" style={{ '--uiux-accent': '#818cf8' }} role="img" aria-label="Interactive UI and UX product design workspace showing a polished SaaS dashboard, layers, design tokens, a mobile preview and prototype flow" onPointerMove={handlePointerMove} onPointerLeave={resetPointer}>
+    <div  className="service-page-signal uiux-design-studio" style={{ '--uiux-accent': '#818cf8' }} role="img" aria-label="Flat illustrative UI and UX product design workspace showing a SaaS dashboard, design tokens and a mobile preview">
       <span className="uiux-frame-runner" aria-hidden="true" />
       <div className="uiux-studio-meta"><span>DESIGN SYSTEM / PRODUCT INTERFACE</span><b>DEMO CANVAS · 1440 × 900</b></div>
       <div className="uiux-wireframe" aria-hidden="true"><i /><i /><i /><i /><i /></div>
@@ -402,7 +293,6 @@ const UIUXDesignStudio = () => {
 };
 
 const ExtendedServiceVisual = ({ type }) => {
-  const visualRef = useRef(null);
   const isVideo = type === 'video';
   const isAi = type === 'ai';
   const accent = isVideo ? '#ef4444' : isAi ? '#06b6d4' : '#818cf8';
@@ -411,31 +301,14 @@ const ExtendedServiceVisual = ({ type }) => {
   const footer = isVideo ? 'OBJECTIVE: REFINE / MOTION / CUT / AUDIO' : title;
   const footerRight = isVideo ? 'EXPORT / DELIVERY' : 'BUILD / TEST / REFINE';
 
-  const handlePointerMove = (event) => {
-    if (event.pointerType !== 'mouse' || !visualRef.current) return;
-    const bounds = visualRef.current.getBoundingClientRect();
-    const x = Math.max(-1, Math.min(1, ((event.clientX - bounds.left) / bounds.width - 0.5) * 2));
-    const y = Math.max(-1, Math.min(1, ((event.clientY - bounds.top) / bounds.height - 0.5) * 2));
-    visualRef.current.style.setProperty('--extended-px', `${x * 3}px`);
-    visualRef.current.style.setProperty('--extended-py', `${y * -2}px`);
-    visualRef.current.style.setProperty('--extended-tilt', `${x * 1.2}deg`);
-  };
-
-  const resetPointer = () => {
-    visualRef.current?.style.setProperty('--extended-px', '0px');
-    visualRef.current?.style.setProperty('--extended-py', '0px');
-    visualRef.current?.style.setProperty('--extended-tilt', '0deg');
-  };
 
   return (
     <div
-      ref={visualRef}
+
       className={`service-page-signal extended-service-visual extended-service-visual-${type}`}
       style={{ '--extended-accent': accent }}
       aria-label={`${title} illustrative service system`}
       role="img"
-      onPointerMove={handlePointerMove}
-      onPointerLeave={resetPointer}
     >
       <svg className="extended-service-svg" viewBox="0 0 620 360" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
         <defs>
@@ -628,30 +501,14 @@ const AppSelectedWorkCard = ({ project, index }) => {
 };
 
 const CreativeDesignVisualV2 = () => {
-  const visualRef = useRef(null);
 
-  const handlePointerMove = (event) => {
-    if (event.pointerType !== 'mouse' || !visualRef.current) return;
-    const bounds = visualRef.current.getBoundingClientRect();
-    const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
-    const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
-    visualRef.current.style.setProperty('--creative-image-x', `${Math.max(-1, Math.min(1, x)) * 1.6}deg`);
-    visualRef.current.style.setProperty('--creative-image-y', `${Math.max(-1, Math.min(1, y)) * -1.1}deg`);
-  };
-
-  const resetPointer = () => {
-    visualRef.current?.style.setProperty('--creative-image-x', '0deg');
-    visualRef.current?.style.setProperty('--creative-image-y', '0deg');
-  };
 
   return (
     <div
-      ref={visualRef}
+
       className="creative-design-visual"
       role="img"
-      aria-label="3D creative design workstation with posters, social previews and design tools"
-      onPointerMove={handlePointerMove}
-      onPointerLeave={resetPointer}
+      aria-label="Flat creative design preview with poster layouts, social previews and design tools"
     >
       <span className="creative-design-frame" aria-hidden="true"><i className="creative-corner creative-corner-tl" /><i className="creative-corner creative-corner-tr" /><i className="creative-corner creative-corner-bl" /><i className="creative-corner creative-corner-br" /></span>
       <span className="creative-border-runner" aria-hidden="true" />
@@ -735,7 +592,7 @@ const ServiceDetailsPage = ({ service }) => {
           <div className="service-page-hero-copy">
             <span className="service-page-kicker service-page-entry-kicker">{isCreativeDesign ? 'SERVICE 04 / 06' : `SERVICE FILE // ${service.number}`}</span>
             <h1 className={isWebsiteDevelopment || isCreativeDesign ? 'service-page-entry-heading' : ''}><ScrollTypewriter text={isCreativeDesign ? 'POSTERS & CREATIVE DESIGN.' : service.title} speed={38} /></h1>
-            <ScrollTypewriter as="p" text={service.intro} speed={8} delay={120} className="service-page-intro service-page-entry-intro" />
+            <p className="service-page-intro service-page-entry-intro">{service.intro}</p>
             <div className={`service-page-actions ${isWebsiteDevelopment || isCreativeDesign ? 'service-page-entry-actions' : ''}`}>
               <a href="/#contact" onClick={(event) => { playCyberBeep(850, 'sine', 0.04); navigateToContact(event); }} className="neo-btn service-page-primary">DISCUSS A PROJECT ↗</a>
               <a href={isWebsiteDevelopment ? '#service-related-work' : isCreativeDesign ? '#creative-offer' : '/#services'} onClick={(event) => { playCyberBeep(700, 'sine', 0.04); navigateToSection(event, isWebsiteDevelopment ? 'service-related-work' : isCreativeDesign ? 'creative-offer' : 'services'); }} className="service-page-back">{isWebsiteDevelopment ? 'VIEW WORK ↗' : isCreativeDesign ? 'WHAT I OFFER' : '← BACK TO SERVICES'}</a>
@@ -761,10 +618,10 @@ const ServiceDetailsPage = ({ service }) => {
                 <div key={item} className="service-offer-card" style={{ '--offer-index': index }}>
                   <span className="service-offer-index">0{index + 1}</span>
                   <span className="service-offer-icon"><WebsiteOfferIcon index={index} /></span>
-                  <p><ScrollTypewriter text={item} speed={7} delay={index * 70} /></p>
+                  <p>{item}</p>
                 </div>
               ) : isCreativeDesign ? (
-                <div key={item.title} className="creative-offer-card" style={{ '--offer-index': index }}><span className="creative-offer-index">0{index + 1}</span><div><strong>{item.title}</strong><ScrollTypewriter as="p" text={item.description} speed={6} delay={index * 55} /></div></div>
+                <div key={item.title} className="creative-offer-card" style={{ '--offer-index': index }}><span className="creative-offer-index">0{index + 1}</span><div><strong>{item.title}</strong><p>{item.description}</p></div></div>
               ) : <div key={item}><span>→</span><p>{item}</p></div>)}
             </div>
           </ScrollReveal>
@@ -790,7 +647,7 @@ const ServiceDetailsPage = ({ service }) => {
         <ScrollReveal id="service-related-work" className={`service-related-panel ${isWebsiteDevelopment ? 'service-related-panel-website' : ''} ${isAppDevelopment ? 'service-related-panel-app app-selected-work-panel' : ''} ${isVideoEditing ? 'service-related-panel-video' : ''}`} delay={300}>
           <div className="selected-work-heading" style={{ '--selected-accent': service.accent }}>
             <div className="selected-work-heading-copy">
-              <ScrollTypewriter as="span" className="service-page-panel-kicker" text="04 // RELEVANT BUILDS" speed={24} />
+              <span className="service-page-panel-kicker">04 // RELEVANT BUILDS</span>
               <h2 aria-label="Selected Work."><span className="selected-work-word-selected">SELECTED</span> <span className="selected-work-word-work">WORK.</span></h2>
               <p>A showcase of ideas transformed into digital experiences.</p>
             </div>

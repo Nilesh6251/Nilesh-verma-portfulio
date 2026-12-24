@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { playCyberBeep } from '../utils/audio';
-import ScrollTypewriter from './ScrollTypewriter';
 import ProjectActionButtons from './ProjectActionButtons';
 
 const workflowNodes = [
@@ -22,43 +21,23 @@ const renderNodeIcon = (type) => {
 };
 
 const KisanSetuVisualization = () => {
-  const ref = useRef(null);
-  const svgRef = useRef(null);
-  const [hasEntered, setHasEntered] = useState(false);
+  const visualizationRef = useRef(null);
   const [isActive, setIsActive] = useState(false);
+  const [hasEntered, setHasEntered] = useState(false);
 
   useEffect(() => {
-    if (!ref.current) return undefined;
-    const node = ref.current;
+    const node = visualizationRef.current;
+    if (!node) return undefined;
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setHasEntered(true);
-        setIsActive(true);
-      } else {
-        setIsActive(false);
-      }
-    }, { threshold: 0.2 });
+      if (entry.isIntersecting) setHasEntered(true);
+      setIsActive(entry.isIntersecting);
+    }, { threshold: 0.15 });
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (!svgRef.current) return;
-    if (isActive) svgRef.current.unpauseAnimations?.();
-    else svgRef.current.pauseAnimations?.();
-  }, [isActive]);
-
-  const handlePointerMove = (event) => {
-    if (!window.matchMedia('(pointer: fine)').matches || !ref.current) return;
-    const bounds = ref.current.getBoundingClientRect();
-    ref.current.style.setProperty('--spotlight-x', `${event.clientX - bounds.left}px`);
-    ref.current.style.setProperty('--spotlight-y', `${event.clientY - bounds.top}px`);
-    ref.current.style.setProperty('--spotlight-opacity', '1');
-  };
-
   return (
-    <div ref={ref} onPointerMove={handlePointerMove} onPointerLeave={() => ref.current?.style.setProperty('--spotlight-opacity', '0')} className={`kisan-visualization ${hasEntered ? 'kisan-has-entered' : ''} ${isActive ? 'kisan-is-active' : ''}`} role="img" aria-label="KisanSetu animated radial agricultural procurement network">
-      <span className="kisan-cursor-spotlight" aria-hidden="true"></span>
+    <div ref={visualizationRef} className={`kisan-visualization portfolio-depth-restore${hasEntered ? ' kisan-has-entered' : ''}${isActive ? ' kisan-is-active' : ''}`} role="img" aria-label="KisanSetu illustrative agricultural procurement workflow">
       <div className="kisan-viz-topline">
         <span><i className="fa-solid fa-circle"></i> PROCUREMENT NETWORK</span>
         <i className="fa-solid fa-route" aria-hidden="true"></i>
@@ -68,7 +47,7 @@ const KisanSetuVisualization = () => {
           <strong>KISANSETU</strong>
           <span>CONNECTED AGRICULTURAL SYSTEM</span>
         </div>
-        <svg ref={svgRef} className="kisan-viz-svg" viewBox="0 0 640 390" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <svg className="kisan-viz-svg" viewBox="0 0 640 390" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
           <g className="kisan-grid-lines">
             <path d="M24 54 H616 M24 108 H616 M24 162 H616 M24 216 H616 M24 270 H616 M24 324 H616" />
             <path d="M50 30 V350 M101 30 V350 M152 30 V350 M203 30 V350 M254 30 V350 M305 30 V350 M356 30 V350 M407 30 V350 M458 30 V350 M509 30 V350 M560 30 V350 M611 30 V350" />
@@ -86,9 +65,6 @@ const KisanSetuVisualization = () => {
             {workflowNodes.map((node, index) => (
               <g key={node.short} className={`kisan-network-connection-group connection-${index + 1}`}>
                 <path className="kisan-network-connection" d={node.path} />
-                <circle className="kisan-network-packet" r="4" cx="0" cy="0">
-                  <animateMotion dur="3.4s" begin={`${index * 0.28}s`} repeatCount="indefinite" path={node.path} />
-                </circle>
               </g>
             ))}
           </g>
@@ -116,8 +92,8 @@ const KisanSetuVisualization = () => {
         </svg>
       </div>
       <div className="kisan-viz-footer">
-        <span><i className="fa-solid fa-circle"></i> CONNECTED WORKFLOW</span>
-        <span className="kisan-footer-complete">QUEUE STATUS // PROCUREMENT READY</span>
+        <span><i className="fa-solid fa-circle"></i> ILLUSTRATIVE WORKFLOW</span>
+        <span className="kisan-footer-complete">DEMO FLOW // NO LIVE DATA</span>
       </div>
     </div>
   );
@@ -136,16 +112,12 @@ const KisanSetuShowcase = ({ project }) => (
       <div className="kisan-showcase-grid">
         <div className="kisan-showcase-info">
           <span className="kisan-project-category font-['Fira_Code'] text-[10px] font-bold uppercase tracking-[0.15em] text-[#facc15]">AGRITECH / SMART PROCUREMENT &amp; DIGITAL QUEUE MANAGEMENT</span>
-          <h3 className="mt-4 text-4xl font-black leading-none text-white sm:text-5xl"><ScrollTypewriter text="KisanSetu" speed={36} /><span className="kisan-title-period">.</span></h3>
-          <p className="mt-4 text-sm leading-relaxed text-gray-300 sm:text-base"><ScrollTypewriter text={project.desc} speed={7} /></p>
-          <div className="mt-6 border-y-2 border-zinc-800 py-4">
-            <span className="font-['Fira_Code'] text-[10px] font-bold uppercase tracking-widest text-[#facc15]">TECHNOLOGY STACK</span>
-            <div className="mt-3 flex flex-wrap gap-2">{project.tags.map((skill, index) => <span key={skill} className="kisan-stack-tag" style={{ '--tag-delay': `${index * 65}ms` }}>{skill}</span>)}</div>
-          </div>
+          <h3 className="mt-4 text-3xl font-black leading-none text-white sm:text-4xl">KisanSetu<span className="kisan-title-period">.</span></h3>
+          <p className="mt-4 text-base leading-relaxed text-gray-200">{project.desc}</p>
           <div className="mt-5 border-l-4 border-[#facc15] bg-[#14151f] px-3 py-2"><span className="font-['Fira_Code'] text-[10px] font-bold uppercase text-gray-500">PROJECT FOCUS</span><strong className="mt-1 block text-sm uppercase text-white">DIGITAL PROCUREMENT, SMART SLOT BOOKING &amp; QUEUE MANAGEMENT.</strong></div>
           <ProjectActionButtons className="mt-6 project-actions-featured" accent="#facc15" actions={[
             { kind: 'case-study', label: 'EXPLORE CASE STUDY', href: '/projects/kisansetu', onClick: () => { playCyberBeep(850, 'sine', 0.04); window.scrollTo(0, 0); } },
-            project.github && { kind: 'github', label: 'GITHUB REPOSITORY', href: project.github, external: true, onClick: () => playCyberBeep(900, 'sine', 0.03) },
+            project.github && { kind: 'github', label: 'GITHUB', href: project.github, external: true, onClick: () => playCyberBeep(900, 'sine', 0.03) },
           ]} />
         </div>
         <KisanSetuVisualization />

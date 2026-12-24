@@ -1,10 +1,7 @@
 import { playCyberBeep } from '../utils/audio';
-import ScrollTypewriter from './ScrollTypewriter';
 import ProjectActionButtons from './ProjectActionButtons';
 
 const ecgPath = 'M 106 176 H 222 L 242 176 L 258 132 L 278 224 L 300 176 H 320 L 338 150 L 356 208 L 374 176 H 534';
-
-const showcaseStack = ['React Native', 'FastAPI', 'MongoDB', 'OCR', 'Generative AI', 'REST APIs'];
 
 const MediSyncVisualization = () => (
   <div className="medisync-visualization" role="img" aria-label="Animated illustrative MediSync healthcare intelligence system with OCR, AI Nurse, medication and caregiver modules">
@@ -115,20 +112,13 @@ const MediSyncShowcase = ({ project }) => (
     <div className="grid min-w-0 lg:grid-cols-[45fr_55fr]">
       <div className="medisync-showcase-info p-5 sm:p-7">
         <span className="font-['Fira_Code'] text-[10px] font-bold uppercase tracking-[0.18em] text-[#a855f7]">PROJECT 02 // AI HEALTHCARE &amp; FULL-STACK DEVELOPMENT</span>
-        <h3 className="mt-4 text-4xl font-black uppercase leading-none text-white sm:text-5xl">
-          <ScrollTypewriter text="MediSync" speed={36} />
+        <h3 className="mt-4 text-3xl font-black uppercase leading-none text-white sm:text-4xl">
+          MediSync
         </h3>
         <p className="mt-2 font-['Fira_Code'] text-xs font-bold uppercase tracking-[0.12em] text-[#a855f7]">Intelligent Healthcare. Connected Care.</p>
-        <p className="mt-4 text-sm leading-relaxed text-gray-300">
-          <ScrollTypewriter text="MediSync is an AI-powered healthcare platform designed to connect doctors, patients and caregivers through a unified digital ecosystem. It simplifies prescription management using OCR and AI-assisted processing, supports medication adherence through automated reminders, enables caregiver coordination and provides an intelligent AI Nurse for conversational support and application navigation." speed={7} />
+        <p className="mt-4 text-base leading-relaxed text-gray-200">
+          MediSync connects doctors, patients and caregivers through prescription scanning, medication reminders and AI Nurse app guidance.
         </p>
-
-        <div className="mt-6 border-y-2 border-zinc-800 py-4">
-          <span className="font-['Fira_Code'] text-[10px] font-bold uppercase tracking-widest text-[#a855f7]">TECHNOLOGY STACK</span>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {showcaseStack.map((skill, index) => <span key={skill} className="medisync-stack-tag" style={{ '--tag-delay': `${index * 70}ms` }}>{skill}</span>)}
-          </div>
-        </div>
 
         <div className="mt-5 border-l-4 border-[#a855f7] bg-[#14151f] px-3 py-2">
           <span className="font-['Fira_Code'] text-[10px] font-bold uppercase text-gray-500">PROJECT FOCUS</span>
@@ -137,7 +127,7 @@ const MediSyncShowcase = ({ project }) => (
 
         <ProjectActionButtons className="mt-6 project-actions-featured" accent="#a855f7" actions={[
           { kind: 'case-study', label: 'EXPLORE CASE STUDY', href: '/projects/medisync', onClick: () => { playCyberBeep(850, 'sine', 0.04); window.scrollTo(0, 0); } },
-          project.github && { kind: 'github', label: 'GITHUB REPOSITORY', href: project.github, external: true, onClick: () => playCyberBeep(900, 'sine', 0.03) },
+          project.github && { kind: 'github', label: 'GITHUB', href: project.github, external: true, onClick: () => playCyberBeep(900, 'sine', 0.03) },
         ]} />
       </div>
       <MediSyncVisualization />

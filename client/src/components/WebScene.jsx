@@ -1,4 +1,4 @@
-import {useId} from 'react'
+import {useEffect, useId, useRef} from 'react'
 import './WebScene.css'
 
 function Ribbon(){
@@ -31,7 +31,17 @@ function Device({phone=false}){
 }
 
 export default function WebScene(){
-  return <div className="wdSpace" aria-hidden="true"><div className="wdRig">
+  const visualRef = useRef(null)
+  useEffect(() => {
+    const node = visualRef.current
+    const wrapper = node?.closest('.website-image-visual')
+    if (!node || !wrapper) return undefined
+    const observer = new IntersectionObserver(([entry]) => wrapper.classList.toggle('is-in-view', entry.isIntersecting), { threshold: 0.12 })
+    observer.observe(node)
+    return () => { observer.disconnect(); wrapper.classList.remove('is-in-view') }
+  }, [])
+
+  return <div ref={visualRef} className="wdSpace portfolio-depth-restore" aria-hidden="true"><div className="wdRig">
     <Device/><Device phone/>
     <div className="wdObject wdCode">&lt;<b>/</b>&gt;</div>
     <div className="wdObject wdGlobe"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><ellipse cx="24" cy="24" rx="9" ry="19"/><path d="M5 24h38M8 14h32M8 34h32"/></svg></div>

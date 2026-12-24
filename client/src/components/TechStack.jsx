@@ -1,39 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
 import ScrollReveal from './ScrollReveal';
 import ScrollTypewriter from './ScrollTypewriter';
-import { observeViewport } from '../utils/viewportObserver';
 import { toolsSkillsCategories } from '../data/toolsSkillsData';
 
 const SkillCategory = ({ category, index }) => {
-  const categoryRef = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
-  const [isHovering, setIsHovering] = useState(false);
-  const [highlightedIndex, setHighlightedIndex] = useState(-1);
-  const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  useEffect(() => {
-    if (!categoryRef.current) return undefined;
-    return observeViewport(categoryRef.current, (visible) => {
-      setIsVisible(visible);
-      if (visible) setHighlightedIndex((current) => current < 0 ? 0 : current);
-    });
-  }, []);
-
-  useEffect(() => {
-    if (!isVisible || isHovering || reduced) return undefined;
-    const interval = window.setInterval(() => {
-      setHighlightedIndex((current) => (current + 1) % category.skills.length);
-    }, 1900);
-    return () => window.clearInterval(interval);
-  }, [category.skills.length, isHovering, isVisible, reduced]);
-
   return (
-    <ScrollReveal className={`tools-skill-category tools-skill-category-${category.id}`} delay={index * 90} style={{ '--skill-accent': category.accent }}>
-      <div ref={categoryRef} onMouseEnter={() => setIsHovering(true)} onMouseLeave={() => setIsHovering(false)}>
+    <ScrollReveal className={`tools-skill-category tools-skill-category-${category.id}`} delay={index * 55} style={{ '--skill-accent': category.accent }}>
+      <div>
         <div className="tools-skill-divider" aria-hidden="true"></div>
-        <h3 className="tools-skill-category-title"><ScrollTypewriter text={category.title} speed={25} /></h3>
+        <h3 className="tools-skill-category-title"><i className={`fa-solid ${category.icon}`} aria-hidden="true" />{category.title}</h3>
         <div className="tools-skill-pills" aria-label={`${category.title} skills`}>
-          {category.skills.map((skill, skillIndex) => <span key={skill} className={`tools-skill-pill ${highlightedIndex === skillIndex && !isHovering ? 'is-auto-highlighted' : ''}`} style={{ '--pill-delay': `${skillIndex * 65}ms` }}>{skill}</span>)}
+          {category.skills.map((skill, skillIndex) => <span key={skill} className="tools-skill-pill" style={{ '--pill-delay': `${skillIndex * 25}ms` }}>{skill}</span>)}
         </div>
       </div>
     </ScrollReveal>

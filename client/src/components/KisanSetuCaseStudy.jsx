@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import ScrollReveal from './ScrollReveal';
-import ScrollTypewriter from './ScrollTypewriter';
 import ScrollProgressIndicator from './ScrollProgressIndicator';
 import { KisanSetuVisualization } from './KisanSetuShowcase';
 import { navigateToContact } from '../utils/navigation';
@@ -110,8 +109,8 @@ const KisanSetuCaseStudy = () => {
           {studySections.map((section, index) => (
             <ScrollReveal key={section.id} className="portfolio-reveal" delay={index * 70} style={{ '--panel-accent': section.accent }}>
               <article id={section.id} className="fasal-study-section kisan-study-section scroll-mt-28 border-2 border-zinc-800 bg-[#0f0f13] p-5 shadow-[6px_6px_0px_#000] sm:p-7" style={{ '--section-accent': section.accent }}>
-                <div className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-zinc-800 pb-4"><div><span className="font-['Fira_Code'] text-[10px] font-bold uppercase tracking-[0.18em]" style={{ color: section.accent }}>{section.eyebrow}</span><h2 className="mt-2 text-2xl font-black uppercase text-white sm:text-3xl"><ScrollTypewriter text={section.title} speed={28} /></h2></div><span className="fasal-section-index" style={{ color: section.accent }}>{section.number}</span></div>
-                <ScrollTypewriter as="p" text={section.content} speed={7} delay={100} className="mt-5 text-sm leading-relaxed text-gray-300 sm:text-base" />
+                <div className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-zinc-800 pb-4"><div><span className="font-['Fira_Code'] text-[10px] font-bold uppercase tracking-[0.18em]" style={{ color: section.accent }}>{section.eyebrow}</span><h2 className="mt-2 text-2xl font-black uppercase text-white sm:text-3xl">{section.title}</h2></div><span className="fasal-section-index" style={{ color: section.accent }}>{section.number}</span></div>
+                <p className="mt-5 text-sm leading-relaxed text-gray-300 sm:text-base">{section.content}</p>
                 {section.flow && <KisanFlowDiagram items={section.flow} />}
                 <div className="mt-5 grid gap-2 sm:grid-cols-3">{section.details.map((detail) => <div key={detail} className="border-l-4 bg-[#14151f] px-3 py-2 text-xs leading-relaxed text-gray-300" style={{ borderColor: section.accent }}>{detail}</div>)}</div>
               </article>

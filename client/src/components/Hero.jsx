@@ -1,102 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
-import { playCyberBeep } from '../utils/audio';
 import { resumeData } from '../data/portfolioData';
 import ScrollReveal from './ScrollReveal';
-import ScrollTypewriter from './ScrollTypewriter';
 import { navigateToSection } from '../utils/navigation';
-import nileshProfileImage from '../assets/nilesh-profile-enhanced.webp';
-
-const rotatingRoles = [
-  'AI & Full Stack Developer',
-  'AI & ML Developer',
-  'Web Developer',
-  'Mobile App Developer',
-  'PR head @devlinkhub',
-  'Tech Community Organizer',
-];
+import nileshProfileImage from '../assets/nilesh-profile-transparent.png';
 
 const Hero = () => {
-  const roleTextRef = useRef(null);
-  const [roleCursorActive, setRoleCursorActive] = useState(false);
-
-  useEffect(() => {
-    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const roleElement = roleTextRef.current;
-    if (!roleElement) return undefined;
-    if (motionQuery.matches) {
-      roleElement.textContent = rotatingRoles[0];
-      return undefined;
-    }
-
-    let titleIndex = 0;
-    let characterIndex = 0;
-    let deleting = false;
-    let timerId;
-    let stopped = false;
-
-    const step = () => {
-      if (stopped) return;
-      const title = rotatingRoles[titleIndex];
-
-      if (!deleting) {
-        setRoleCursorActive(true);
-        characterIndex += 1;
-        roleElement.textContent = title.slice(0, characterIndex);
-        if (characterIndex === title.length) {
-          setRoleCursorActive(false);
-          timerId = window.setTimeout(() => {
-            deleting = true;
-            setRoleCursorActive(true);
-            step();
-          }, 2200);
-        } else {
-          timerId = window.setTimeout(step, 80);
-        }
-        return;
-      }
-
-      characterIndex -= 1;
-      roleElement.textContent = title.slice(0, characterIndex);
-      if (characterIndex === 0) {
-        setRoleCursorActive(false);
-        titleIndex = (titleIndex + 1) % rotatingRoles.length;
-        deleting = false;
-        timerId = window.setTimeout(step, 350);
-      } else {
-        timerId = window.setTimeout(step, 40);
-      }
-    };
-
-    step();
-    return () => {
-      stopped = true;
-      window.clearTimeout(timerId);
-    };
-  }, []);
-
-  const handlePointerMove = (event) => {
-    if (event.pointerType === 'touch') return;
-    const photo = event.currentTarget.querySelector('.hero-photo-shell');
-    if (!photo) return;
-    const photoBounds = photo.getBoundingClientRect();
-    const x = ((event.clientX - photoBounds.left) / photoBounds.width - 0.5) * 2;
-    const y = ((event.clientY - photoBounds.top) / photoBounds.height - 0.5) * 2;
-    photo.style.setProperty('--hero-tilt-x', `${Math.max(-1, Math.min(1, x)) * 2.2}deg`);
-    photo.style.setProperty('--hero-tilt-y', `${Math.max(-1, Math.min(1, y)) * -2.2}deg`);
-  };
-
-  const resetPointer = () => {
-    const photo = document.querySelector('#home .hero-photo-shell');
-    photo?.style.setProperty('--hero-tilt-x', '0deg');
-    photo?.style.setProperty('--hero-tilt-y', '0deg');
-  };
-
   return (
     <section
       id="home"
       className="hero-shell relative min-h-screen flex flex-col justify-center pt-24 pb-16"
-      onPointerMove={handlePointerMove}
-      onPointerLeave={resetPointer}
     >
       <div className="hero-background-grid" aria-hidden="true" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
@@ -114,27 +25,24 @@ const Hero = () => {
             <h1 className="hero-name mb-4" aria-label="Nilesh Verma">
               <span className="hero-name-line hero-name-first" aria-hidden="true">NILESH</span>
               <span className="hero-name-line hero-name-last" aria-hidden="true">
-                <span className="hero-name-last-layer hero-name-shadow" aria-hidden="true">VERMA<span className="hero-name-period" /></span>
                 <span className="hero-name-last-layer hero-name-foreground" aria-hidden="true">VERMA<span className="hero-name-period" /></span>
               </span>
             </h1>
 
-            {/* Stable typewriter title */}
-            <div className="hero-role h-14 sm:h-16 flex items-center mb-6 overflow-visible" aria-label="Rotating professional title">
+            <div className="hero-role h-14 sm:h-16 flex items-center mb-6 overflow-visible" aria-label="Professional title">
               <span className="hero-role-text text-2xl sm:text-4xl font-extrabold text-[#3b82f6] text-outline font-['Space_Grotesk'] tracking-wide" aria-hidden="true">
-                <span ref={roleTextRef} aria-hidden="true">{'\u00a0'}</span>{roleCursorActive && <span className="hero-role-cursor" aria-hidden="true" />}
+                AI &amp; Full Stack Developer
               </span>
-              <span className="sr-only">AI & Full Stack Developer, AI & ML Developer, Web Developer, Mobile App Developer, PR head @devlinkhub, Tech Community Organizer</span>
             </div>
 
             {/* Clean Bio without college overload */}
-            <ScrollTypewriter as="p" text="B.Tech Information Technology student building production-grade, cloud-deployed systems with Next.js, React, Node.js, Express, FastAPI, and Google Cloud Vertex AI." speed={8} delay={180} className="hero-description text-gray-300 text-base sm:text-lg font-medium mb-8 max-w-xl leading-relaxed" />
+            <p className="hero-description text-gray-300 text-base sm:text-lg font-medium mb-8 max-w-xl leading-relaxed">I build full-stack and AI products with React, Next.js, Node.js, FastAPI and Google Cloud.</p>
 
             {/* Primary Action Buttons */}
             <div className="hero-actions flex flex-wrap gap-4 mb-10">
               <a 
                 href="#projects" 
-                onClick={(event) => { playCyberBeep(700, 'sine'); navigateToSection(event, 'projects'); }}
+                onClick={(event) => navigateToSection(event, 'projects')}
                 className="hero-action neo-btn px-7 py-4 text-sm font-black"
               >
                 EXPLORE WORK <i className="fa-solid fa-arrow-down ml-1"></i>
@@ -142,7 +50,7 @@ const Hero = () => {
 
               <a 
                 href="#contact" 
-                onClick={(event) => { playCyberBeep(850, 'sine'); navigateToSection(event, 'contact'); }}
+                onClick={(event) => navigateToSection(event, 'contact')}
                 className="hero-action neo-btn-outline px-7 py-4 text-sm font-black border-[#10b981] text-[#10b981] !shadow-[4px_4px_0px_#10b981] hover:!bg-[#10b981] hover:!text-black"
               >
                 GET IN TOUCH <i className="fa-regular fa-paper-plane ml-1"></i>
@@ -152,7 +60,6 @@ const Hero = () => {
                 href={resumeData.personal.linkedin} 
                 target="_blank" 
                 rel="noreferrer" 
-                onClick={() => playCyberBeep(1000, 'sine')}
                 className="hero-action hero-social-link hero-social-link-linkedin neo-btn-outline px-5 py-4 text-sm font-bold border-white text-white !shadow-[4px_4px_0px_#fff]"
                 aria-label="LinkedIn"
               >
@@ -163,7 +70,6 @@ const Hero = () => {
                 href={resumeData.personal.github} 
                 target="_blank" 
                 rel="noreferrer" 
-                onClick={() => playCyberBeep(1100, 'sine')}
                 className="hero-action hero-social-link hero-social-link-github neo-btn-outline px-5 py-4 text-sm font-bold border-white text-white !shadow-[4px_4px_0px_#fff]"
                 aria-label="GitHub"
               >
@@ -183,15 +89,11 @@ const Hero = () => {
                   <img 
                     src={nileshProfileImage}
                     alt="Nilesh Verma" 
+                    width={874}
+                    height={1399}
                     fetchPriority="high"
                     decoding="async"
-                    className="hero-profile-image w-full h-auto object-cover"
-                    onError={(e) => { 
-                      if (!e.target.dataset.tried) {
-                        e.target.dataset.tried = 'true';
-                        e.target.src = '/niles.jpeg';
-                      }
-                    }} 
+                    className="hero-profile-image w-full h-auto object-contain"
                   />
                 </div>
               </div>

@@ -8,7 +8,7 @@ export const resumeData = {
     location: 'Bhopal, Madhya Pradesh, India',
     linkedin: 'https://linkedin.com/in/nilesh-verma-9845a3266',
     github: 'https://github.com/Nilesh6251',
-    summary: 'B.Tech Information Technology student with hands-on project experience building full-stack, cloud-deployed applications using Next.js, Node.js, Express.js, React.js, and FastAPI. Skilled in modern JavaScript (ES6+), Python, MongoDB, SQL, and cloud deployment (AWS, Google Cloud). Completed a Google Cloud Generative AI virtual internship focused on Vertex AI and prompt engineering. Seeking a software development internship to apply and further strengthen technical expertise across modern web and cloud architectures.'
+    summary: 'B.Tech IT student building full-stack and AI applications with React, Next.js, Node.js, FastAPI, Python, MongoDB and SQL. Experienced with cloud deployment, Google Cloud Generative AI and AWS fundamentals. Seeking a software development internship focused on modern web and AI products.'
   },
   
   education: [
@@ -49,9 +49,9 @@ export const resumeData = {
       period: '2025',
       technologies: ['Python', 'Vertex AI', 'BigQuery', 'Cloud Functions'],
       highlights: [
-        'Built and deployed generative AI applications using Vertex AI on Google Cloud.',
-        'Completed multiple Google Cloud Skill Boost labs covering prompt engineering and LLM fundamentals.',
-        'Applied cloud deployment workflows to real-world, AI-driven solutions.'
+        'Built generative AI applications with Vertex AI on Google Cloud.',
+        'Completed Skill Boost labs in prompt engineering and LLM fundamentals.',
+        'Applied cloud deployment workflows to AI projects.'
       ]
     }
   ],
@@ -101,12 +101,12 @@ export const resumeData = {
     {
       title: '4th position — Internal Smart India Hackathon (SIH) 2025',
       org: 'Bansal Institute of Science & Technology',
-      desc: 'Awarded 2nd Runner-Up position for engineering FasalSathi, an AI-powered smart agriculture platform integrating Computer Vision disease detection with automated localized farmer advisories.'
+      desc: 'Earned 2nd Runner-Up for FasalSathi, an AI agriculture platform for crop disease detection and localized farmer guidance.'
     },
     {
       title: 'Google Cloud Skill Boost Badges',
       org: 'Google Cloud Training',
-      desc: 'Earned multiple verified Google Cloud Skill Boost badges in Generative AI, Prompt Engineering, Large Language Models (LLMs), and Cloud Architecture.'
+      desc: 'Earned verified Google Cloud badges in Generative AI, prompt engineering, LLMs and cloud architecture.'
     }
   ],
 
@@ -119,7 +119,7 @@ export const resumeData = {
       github: 'https://github.com/Nilesh6251/medisync-main',
       sub: 'Intelligent Healthcare. Connected Care.',
       techStackText: 'React Native, Python, FastAPI, MongoDB, OCR, Generative AI, REST APIs',
-      desc: 'MediSync is an AI-powered healthcare platform designed to connect doctors, patients and caregivers through a unified digital ecosystem. It simplifies prescription management using OCR and AI-assisted processing, supports medication adherence through automated reminders, enables caregiver coordination and provides an intelligent AI Nurse assistant for conversational support and application navigation.',
+      desc: 'AI healthcare platform connecting doctors, patients and caregivers with prescription OCR, medication reminders and AI Nurse app guidance.',
       techDeepDive: [
         { label: 'Multimodal OCR & Vision', detail: 'Google Gemini Vision 1.5 & OpenCV preprocessing pipeline extracts drug dosage, timing, and physician notes directly from handwritten and blurred prescription scans.' },
         { label: 'Voice AI & Escalation', detail: 'Groq-accelerated Llama-3 model triggers automated conversational reminder phone calls via Whisper text-to-speech engine if scheduled doses are missed.' },
@@ -138,7 +138,7 @@ export const resumeData = {
       title: 'FasalSathi',
       sub: 'AI Smart Agriculture & Disease Detection',
       techStackText: 'Python, FastAPI, TensorFlow, OpenCV, React, MongoDB, Google Cloud',
-      desc: 'Plant disease detection CV model with crop recommendation engine and weather insights. Built an AI-powered agriculture platform enabling disease detection, crop recommendations, and smart farming advisory.',
+      desc: 'AI agriculture platform combining crop disease detection, crop recommendations and weather-informed farming guidance.',
       techDeepDive: [
         { label: 'Pathology Computer Vision', detail: 'TensorFlow CNN models with OpenCV image preprocessing to identify 20+ botanical leaf diseases from user photo uploads.' },
         { label: 'Weather Telemetry Engine', detail: 'FastAPI microservices integrating meteorological forecasts to anticipate frost, rain, and optimal agrochemical spray windows.' },
@@ -159,7 +159,7 @@ export const resumeData = {
       github: 'https://github.com/Nilesh6251/KisanSetu',
       sub: 'Digital Procurement & Queue Management',
       techStackText: 'Python, FastAPI, PostgreSQL, SQLAlchemy, REST API, JWT',
-      desc: 'KisanSetu is a centralized agricultural procurement platform designed to connect farmers with procurement centers through digital registration, smart slot booking, queue management, procurement tracking and payment status monitoring. It aims to reduce unnecessary travel, waiting times and manual procurement processes.',
+      desc: 'Digital procurement platform for farmer registration, slot booking, queue updates, procurement tracking and payment status.',
       techDeepDive: [
         { label: 'Digital Procurement Workflow', detail: 'Registration, slot booking, queue status and procurement tracking are organized into one farmer-facing workflow.' },
         { label: 'FastAPI Service Architecture', detail: 'REST APIs, SQLAlchemy and PostgreSQL provide the persistence layer while JWT protects authenticated procurement workflows.' }
@@ -178,7 +178,7 @@ export const resumeData = {
       github: 'https://github.com/Nilesh6251/safe-ride-guardian',
       sub: 'Connected Hardware & Software Safety Ecosystem',
       techStackText: 'Hardware: ESP32, MPU6050, MQ-3, IR Sensor, BLE, Buzzer, LED, Battery · Software: React Native, Node.js, Express.js, MongoDB, REST APIs, Embedded C/C++, GPS Integration',
-      desc: 'Safe Ride Guardian is an intelligent hardware and software-based rider safety system that integrates IoT-enabled smart helmet technology with a connected mobile application. The system is designed to detect accidents, monitor helmet usage, detect alcohol consumption and initiate emergency assistance. Bluetooth connectivity enables communication between the smart helmet and mobile application, supporting GPS-based location sharing, emergency alerts, voice navigation and safety monitoring.',
+      desc: 'IoT rider-safety prototype connecting smart-helmet sensors to a mobile app for accident alerts, location sharing and SOS support.',
       techDeepDive: [
         { label: 'Connected Helmet Prototype', detail: 'ESP32, MPU6050, MQ-3 and IR sensing components form an illustrative hardware safety layer with BLE communication.' },
         { label: 'Mobile Safety Workflow', detail: 'React Native screens connect pairing, alerts, GPS location sharing, voice navigation and emergency-assistance concepts.' },
@@ -197,7 +197,7 @@ export const resumeData = {
       title: 'Apex Photo Club',
       sub: 'Visual Photography Gallery & Community Showcase',
       techStackText: 'HTML5, CSS3, JavaScript, Responsive Masonry Grid, Lightbox Modal',
-      desc: 'High-aesthetic photography club platform featuring fluid masonry layouts, interactive category filtering, and modal lightbox photo viewers. Designed for visual artists to exhibit curated high-resolution albums with fast loading times.',
+      desc: 'Photography portfolio with responsive masonry galleries, category filters and an interactive lightbox.',
       techDeepDive: [
         { label: 'Fluid Masonry Layout', detail: 'Adaptive CSS grid and flexbox layout dynamically adjusting to varying portrait and landscape photo aspect ratios.' },
         { label: 'Interactive Lightbox Modal', detail: 'Zero-bloat modal viewer with smooth keyboard navigation, full-screen expansion, and EXIF detail tags.' }

@@ -45,7 +45,7 @@ const SocialMediaCreativeStudio = () => {
   };
 
   return (
-    <div ref={visualRef} className={`service-page-signal social-media-studio${isActive ? ' social-studio-active' : ''}`} style={{ '--service-accent': '#ec4899' }} aria-label="Social media creative campaign studio featuring three layered editorial campaign posters and social platform designs" onPointerMove={handlePointerMove} onPointerLeave={resetPointer}>
+    <div ref={visualRef} className={`service-page-signal social-media-studio portfolio-depth-restore${isActive ? ' social-studio-active' : ''}`} style={{ '--service-accent': '#ec4899' }} aria-label="Social media creative campaign studio featuring three layered editorial campaign posters and social platform designs" onPointerMove={handlePointerMove} onPointerLeave={resetPointer}>
       <div className="social-studio-topline"><strong>05 // SOCIAL MEDIA <em>MANAGEMENT</em> ///</strong><span>STRATEGY / CONTENT / GROWTH</span></div>
       <span className="social-studio-frame-runner" aria-hidden="true" />
       <svg className="social-studio-svg" viewBox="0 0 620 360" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
