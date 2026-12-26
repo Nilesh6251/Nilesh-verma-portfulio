@@ -3,7 +3,7 @@ import ScrollReveal from './ScrollReveal';
 import { navigateToSection } from '../utils/navigation';
 import nileshProfileImage from '../assets/nilesh-profile-transparent.png';
 
-const Hero = () => {
+const Hero = ({ onOpenResume }) => {
   return (
     <section
       id="home"
@@ -15,6 +15,7 @@ const Hero = () => {
           
           {/* Left Column: Headlines & Bio */}
           <ScrollReveal className="hero-copy" style={{ '--panel-accent': '#3b82f6' }}>
+            <span className="hero-handwritten-note">my name is</span>
             {/* Availability Pill */}
             <div className="hero-availability inline-flex items-center gap-2 mb-6 px-3 py-1.5 border-2 border-[#10b981] bg-[#10b981] text-black font-['Fira_Code'] font-bold text-xs uppercase shadow-[3px_3px_0px_#000]">
               <span className="w-2 h-2 rounded-full bg-black animate-ping"></span>
@@ -55,6 +56,10 @@ const Hero = () => {
               >
                 GET IN TOUCH <i className="fa-regular fa-paper-plane ml-1"></i>
               </a>
+
+              <button type="button" onClick={onOpenResume} className="hero-action hero-resume-button">
+                VIEW RESUME <i className="fa-regular fa-file-lines ml-1" aria-hidden="true"></i>
+              </button>
 
               <a 
                 href={resumeData.personal.linkedin} 
