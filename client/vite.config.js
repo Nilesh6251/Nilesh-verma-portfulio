@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     watch: {
-      ignored: ['**/.edge-check-profile/**'],
+      ignored: ['**/.edge-check-profile/**', '**/public/resume/**', '**/*.pdf'],
     },
   },
 })

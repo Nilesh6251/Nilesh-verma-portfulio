@@ -99,6 +99,12 @@ export const resumeData = {
 
   achievements: [
     {
+      title: '2× Hackathon Winner',
+      org: 'Hackathon participation',
+      desc: 'Participated in 8+ hackathons, earning two wins through innovative problem-solving, rapid prototyping, technical implementation and team collaboration.',
+      highlight: true
+    },
+    {
       title: '4th position — Internal Smart India Hackathon (SIH) 2025',
       org: 'Bansal Institute of Science & Technology',
       desc: 'Earned 2nd Runner-Up for FasalSathi, an AI agriculture platform for crop disease detection and localized farmer guidance.'
@@ -189,6 +195,29 @@ export const resumeData = {
       headerBg: 'bg-[#f97316]',
       headerText: 'text-black',
       shadow: '!shadow-[6px_6px_0px_#c2410c]'
+    },
+    {
+      id: 9,
+      cat: ['ai', 'fullstack', 'agritech'],
+      badge: 'AGRITECH & EXPLAINABLE AI',
+      title: 'DairyGuard AI',
+      github: 'https://github.com/Nilesh6251/DairyGuard-AI',
+      sub: 'Intelligent Dairy Health & Mastitis Detection',
+      techStackText: 'Python, LightGBM, XGBoost, CatBoost',
+      desc: 'An explainable machine learning approach to detecting clinical mastitis in dairy cattle using livestock health data, ensemble classifiers and interpretable feature analysis.',
+      techDeepDive: [
+        { label: 'Livestock Data', detail: 'The research assembles productive, reproductive, clinical and demographic variables from monthly Italian dairy herd records, including time-windowed features.' },
+        { label: 'Biology-Driven Preparation', detail: 'Documented processing includes missing-value imputation, transformations and feature generation guided by biological plausibility.' },
+        { label: 'Ensemble Detection', detail: 'Tree-based classifiers including LightGBM, XGBoost and CatBoost are used to model clinical mastitis indicators.' },
+        { label: 'Explainable Insights', detail: 'Consensus feature ranking and interaction analysis are used to identify a compact, interpretable subset of indicators.' }
+      ],
+      tags: ['Python', 'LightGBM', 'XGBoost', 'CatBoost'],
+      researchSource: 'https://github.com/gssi/mastitis-detection',
+      researchCredit: 'This project presentation credits the original GSSI mastitis-detection implementation. Its README reports evaluation on 41,104 monthly records, including LightGBM accuracy of 88.3% and F1-score of 87.58%. Those metrics are reported by the source research; they have not been independently reproduced for this portfolio entry.',
+      color: 'border-[#788b73]',
+      headerBg: 'bg-[#788b73]',
+      headerText: 'text-black',
+      shadow: '!shadow-[6px_6px_0px_#788b73]'
     },
     {
       id: 10,
